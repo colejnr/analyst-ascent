@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Analyst Ascent</title>
+<meta name="description" content="A 30-day interactive Business Analyst training roadmap with explainers, drills, exercises and mock interviews.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a requirements-catalogue workspace. The 30 days are drawn as a BPMN flow (start event, tasks, gateway checkpoints, end event). IDs in mono, like FR-021. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --sunk:#E8ECF0; --line:#D3D9E0;
+  --ink:#13202E; --muted:#56657A; --accent:#0B7A75; --accent-ink:#FFFFFF; --accent-soft:#D7EEEC;
+  --gate:#C98A00; --gate-soft:#FBEFD0; --good:#1E7F45; --good-soft:#DCF1E3; --bad:#B4372F; --bad-soft:#F8E0DD;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E151D; --surface:#151F2A; --sunk:#1C2835; --line:#2A3949;
+  --ink:#E6ECF2; --muted:#93A3B6; --accent:#3CC2B8; --accent-ink:#06201E; --accent-soft:#123634;
+  --gate:#F0B530; --gate-soft:#3A2E10; --good:#5BCB86; --good-soft:#143322; --bad:#F0857B; --bad-soft:#3A1A18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151D; --surface:#151F2A; --sunk:#1C2835; --line:#2A3949;
+  --ink:#E6ECF2; --muted:#93A3B6; --accent:#3CC2B8; --accent-ink:#06201E; --accent-soft:#123634;
+  --gate:#F0B530; --gate-soft:#3A2E10; --good:#5BCB86; --good-soft:#143322; --bad:#F0857B; --bad-soft:#3A1A18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:700}
+.mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+p{margin:0}
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.brand i{width:14px;height:14px;border:2px solid var(--accent);transform:rotate(45deg);display:inline-block}
+nav.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:6px 11px;border-radius:7px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+nav.tabs a:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs a[aria-current="page"]{background:var(--accent-soft);color:var(--ink)}
+.sync{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+main{padding-block:28px 80px;display:grid;gap:28px}
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero p.lead{font-size:17px;max-width:60ch;margin-top:12px;color:var(--muted)}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.ring{width:96px;height:96px}
+.statlist{display:grid;gap:4px;font-size:14px}
+.statlist b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+/* flow map */
+.phase{display:grid;gap:12px}
+.phasehead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.lanelabel{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--sunk);flex-wrap:wrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:18px 14px}
+.node{display:flex;align-items:center}
+.node + .node::before{content:"";width:18px;height:2px;background:var(--line);display:block}
+.ev{width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-family:var(--f-mono);font-size:10px;color:var(--muted);background:var(--surface)}
+.ev.end{border-width:5px;border-color:var(--ink)}
+.task{border:1.5px solid var(--line);border-radius:9px;background:var(--surface);padding:7px 10px;text-align:left;min-width:0;width:118px;color:var(--ink);display:grid;gap:1px;position:relative;margin-block:6px}
+.task:hover{border-color:var(--accent)}
+.task .mono{color:var(--muted);font-size:11px}
+.task .t{font-size:12.5px;line-height:1.25;font-weight:600}
+.task.done{background:var(--accent-soft);border-color:var(--accent)}
+.task.done .mono::after{content:" ✓";color:var(--accent)}
+.task.now{box-shadow:0 0 0 3px var(--accent)}
+.gw{width:52px;height:52px;display:grid;place-items:center;margin:6px 8px;border:none;background:none;padding:0;position:relative;color:var(--ink)}
+.gw::before{content:"";position:absolute;inset:8px;transform:rotate(45deg);border:2px solid var(--gate);background:var(--gate-soft);border-radius:4px}
+.gw span{position:relative;font-family:var(--f-mono);font-size:11px;font-weight:500}
+.gw.done::before{background:var(--gate)}
+.gw.done span{color:var(--surface)}
+.gw.now::before{box-shadow:0 0 0 3px var(--accent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.lg-task{width:20px;height:13px;border:1.5px solid var(--line);border-radius:4px;display:inline-block}
+.lg-gw{width:12px;height:12px;transform:rotate(45deg);border:2px solid var(--gate);background:var(--gate-soft);display:inline-block}
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px;min-width:0;align-content:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proc ol{margin:0;padding-left:22px;display:grid;gap:3px}
+.proc li::marker{font-family:var(--f-mono);color:var(--accent)}
+/* day */
+.dayhead{display:grid;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.chip.acc{background:var(--accent-soft);color:var(--ink)}
+.chip.gate{background:var(--gate-soft);color:var(--ink)}
+.player{background:var(--ink);color:var(--bg);border-radius:var(--r);overflow:hidden;display:grid}
+.screen{min-height:230px;padding:34px clamp(20px,5vw,48px);display:grid;align-content:center;gap:14px;position:relative}
+.screen .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.screen .line{font-family:var(--f-display);font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.25;max-width:32ch;text-wrap:balance}
+.screen .line.fade{animation:rise .5s ease both}
+@keyframes rise{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen .line.fade{animation:none}}
+.pbar{display:flex;gap:4px;padding:0 clamp(20px,5vw,48px)}
+.pbar i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden;position:relative}
+.pbar i b{position:absolute;inset:0;width:0;background:var(--accent)}
+.pbar i.past b{width:100%}
+.controls{display:flex;gap:8px;padding:14px clamp(20px,5vw,48px) 18px;flex-wrap:wrap;align-items:center}
+.controls button{background:color-mix(in srgb,var(--bg) 12%,transparent);color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:7px;padding:6px 12px;font-size:13px;font-weight:600}
+.controls button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.controls .mono{opacity:.7;margin-left:auto}
+ul.points{margin:0;padding-left:18px;display:grid;gap:6px}
+.q{display:grid;gap:8px;padding-block:6px}
+.q + .q{border-top:1px dashed var(--line);padding-top:14px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:9px 12px;font-size:14.5px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{font-size:14px;padding:9px 12px;border-radius:8px;background:var(--sunk)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.task-brief{background:var(--gate-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.ai{white-space:pre-wrap;font-size:14.5px;background:var(--accent-soft);border-radius:8px;padding:14px}
+.model{font-size:14.5px;border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.completebar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px}
+/* drills */
+.seq{display:flex;flex-wrap:wrap;gap:8px}
+.seq button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:14px}
+.seq button:hover{border-color:var(--accent)}
+.picked{display:grid;gap:5px;counter-reset:s}
+.picked div{counter-increment:s;padding:6px 10px;border-radius:7px;background:var(--sunk);font-size:14px}
+.picked div::before{content:counter(s) ". ";font-family:var(--f-mono);color:var(--muted)}
+.picked div.ok{background:var(--good-soft)}
+.picked div.no{background:var(--bad-soft)}
+/* lists */
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:none}
+.check input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.cert{display:grid;gap:8px;align-content:start}
+.cert .lvl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tscroll{overflow-x:auto}
+.note{font-size:13px;color:var(--muted)}
+.timer{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:22px}
+@media (max-width:820px){.hero,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){nav.tabs{margin-left:0;width:100%}.task{width:104px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap topin">
+  <a class="brand" href="#home"><i></i>Analyst Ascent</a>
+  <nav class="tabs" id="tabs">
+    <a href="#home">Roadmap</a><a href="#today">Today</a><a href="#drills">Drills</a><a href="#interview">Mock interview</a><a href="#portfolio">Portfolio</a><a href="#advanced">Advanced</a>
+  </nav>
+  <span class="sync" id="sync">saving on this device</span>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+/* ===================== CONTENT (built from the Zustech BA Manual v9.0) ===================== */
+const PHASES=[
+ {id:"P1",name:"Foundations",span:[1,7],blurb:"What a BA is, the project world, the 8-step process, and scope."},
+ {id:"P2",name:"People & the current state",span:[8,14],blurb:"Stakeholders, RACI, elicitation, workshops, strategic analysis, root cause, gap analysis."},
+ {id:"P3",name:"Requirements engineering",span:[15,21],blurb:"The heart of the job: categories, NFRs, rules, SMART, MoSCoW, stories, acceptance criteria, RTM, BPMN."},
+ {id:"P4",name:"Solution, data & delivery",span:[22,26],blurb:"Process improvement, use cases, data and integration, Waterfall, Agile and Scrum."},
+ {id:"P5",name:"Go-live, value & hired",span:[27,30],blurb:"UAT, change, risk, benefits, tools, portfolio and the interview."}
+];
+const CHECKPOINTS=[7,14,21,30];
+const Q=(q,o,a,why)=>({q,o,a,why});
+const DAYS=[
+{d:1,m:"M1",t:"What a Business Analyst really is",min:45,
+ ex:["IT is the development and use of computer systems to solve business problems. A BA sits exactly at that join.","Business analysis has three parts: understand the problem, define what must change, and make sure the change works.","Organisations arrive with symptoms or solutions: 'our DNA rate is 12%', 'we need an app'. Your job is to find the real need.","You own the analysis and the requirements. Not the plan, not the budget, not the overall success of the change."],
+ pts:["BA owns: quality of analysis, requirements, current/future-state models, proving the solution meets requirements, facilitating conflict early.","BA contributes to but does not own: scope, business case (Sponsor), solution design (architect), prioritisation (PO), benefits (business).","BA does not own: schedule, plan, budget, resourcing, overall success.","BA asks 'what is needed and why?'. PM asks 'on time and budget?'. PO asks 'what is most valuable next?'.","Not all BA work is IT. Process, policy and organisational change are often the most valuable."],
+ quiz:[Q("Who owns the project budget and schedule?",["Business Analyst","Project Manager","Product Owner","Solution Architect"],1,"The PM owns plan, schedule, budget, risk and resources. The BA owns the analysis."),
+       Q("An interviewer asks if the BA is 'responsible for the success of business change'. Best response?",["Yes, the BA owns success","No, the PM does","The BA contributes to success through analysis, engagement, requirements and evaluation","Only in Agile"],2,"The manual warns against claiming sole ownership. The BA contributes; nobody alone owns the organisational outcome."),
+       Q("'We need an app' is…",["A business requirement","A solution","A root cause","A constraint"],1,"Separate problem from solution. Ask what problem the app would solve.")],
+ task:"Read the Northbridge NHS Trust scenario (outpatient booking by phone 08:00–17:00, ageing PAS, 12% DNA rate). Write ONE paragraph stating the business problem without naming any solution. Then write three questions you would ask the Sponsor in your first meeting.",
+ iq:"What does a Business Analyst do?",
+ ia:"A BA works out what an organisation actually needs and makes sure what gets built or changed addresses it: engaging stakeholders, analysing the current state, defining and prioritising requirements, modelling processes and data, supporting build and testing, and helping the business adopt the change. Then give a concrete example from your own project.",
+ vid:"what does a business analyst do explained"},
+{d:2,m:"M1",t:"Competencies, mindset and deliverables",min:45,
+ ex:["There are eight BA competencies, and they map straight onto job adverts.","The single most important skill is questioning and listening. Most requirement problems are listening problems.","You have no authority. Everything you achieve, you achieve by influence.","In week one, produce something visible fast: a stakeholder map, a problem statement, a draft AS-IS. Then ask people to correct it."],
+ pts:["8 competencies: elicitation; requirements analysis & documentation; structured analysis; OO & Agile analysis; data analysis; testing & validation; change & adoption; process improvement.","5 habits: ask why repeatedly; separate problem from solution; assume no process is perfect; understand current state first; translate both ways.","4 shapes of work: new build (rare), change to existing system (most), process improvement, migration/integration/decommission.","Key deliverables: stakeholder analysis & RACI, AS-IS/TO-BE models, BRD, rules catalogue, use cases or stories with AC, data dictionary & STTM, RTM, UAT plan, readiness assessment, benefits input.","'A wrong diagram elicits more than a right question.'"],
+ quiz:[Q("Which type of BA work is most common?",["New system from scratch","Change to a system already in use","Decommissioning","Process improvement with no software"],1,"Most BA work is new features or fixes to existing systems."),
+       Q("What does the manual call the single most important BA skill?",["Writing","Modelling","Questioning and listening","Negotiation"],2,"Most requirement problems are actually listening problems."),
+       Q("When is a Requirements Traceability Matrix produced?",["Only at the end","Ongoing through the project","Only during testing","Only in Agile"],1,"The RTM is maintained throughout.")],
+ task:"Write your personal 'first two weeks' plan for joining the Northbridge project: list 5 visible artefacts you would produce, in order, and who you would show each one to for correction.",
+ iq:"What makes a good Business Analyst?",
+ ia:"Strong questioning and listening, facilitation, analytical decomposition, clear writing for two audiences, modelling, relationship building without authority, negotiation and organisation. Back each with an example.",
+ vid:"business analyst core skills competencies"},
+{d:3,m:"M2",t:"The project environment",min:40,
+ ex:["A project delivers a defined outcome in a defined period, then ends. That ending is what separates it from business as usual.","Every project trades off six variables: scope, time, cost, quality, benefit and risk. Change one and another moves.","The BA works hardest on scope, quality and benefit, and brings evidence on risk.","The lifecycle has five phases, and the BA is in all of them, heaviest in the first three."],
+ pts:["Six variables: Scope, Time, Cost, Quality, Benefit, Risk.","Lifecycle: Initiation (heavy, PID/charter), Planning (moderate), Execution (heavy), Monitoring & Control (moderate, runs alongside execution), Closure (moderate).","Initiation BA work: problem definition, initial stakeholder analysis, high-level requirements, business case input.","Monitoring & Control BA work: change impact assessment, traceability, requirements status reporting."],
+ quiz:[Q("Which is NOT one of the six project variables?",["Benefit","Risk","Velocity","Quality"],2,"Scope, time, cost, quality, benefit, risk. Velocity is a Scrum metric."),
+       Q("In which phase is BA involvement heavy AND the output is a PID / Project Charter?",["Initiation","Planning","Closure","Monitoring"],0,"Initiation establishes why the project exists."),
+       Q("Monitoring and Control happens…",["After execution","Before planning","Concurrently with execution","Only at closure"],2,"It runs alongside execution.")],
+ task:"For Northbridge, write one sentence for each of the six variables showing a real trade-off (e.g. 'If we add Welsh language support (scope), go-live moves by…').",
+ iq:"Where does the BA sit in the project lifecycle?",
+ ia:"In every phase, most heavily in initiation (problem definition, stakeholders, high-level requirements, business case input) and execution (requirements, modelling, design support, defect triage), with moderate involvement in planning, monitoring and control, and closure.",
+ vid:"project lifecycle phases business analyst role"},
+{d:4,m:"M2",t:"Business case, benefits and options",min:60,
+ ex:["The business case justifies the investment: problem, options, costs, benefits, risks, and a recommendation.","The Sponsor owns it. The BA often writes much of it.","Always include 'do nothing'. Without a baseline there is nothing to compare against.","Be honest about benefit types. Presenting non-cashable savings as cash destroys credibility."],
+ pts:["4 benefit types: cashable financial; non-cashable financial; quantifiable non-financial; qualitative.","Contents: exec summary, strategic context, problem statement with evidence, analysis, options (incl. do nothing), per-option benefits/costs/timescale/risks, recommendation, assumptions/dependencies/constraints, appendices.","Northbridge options: 0 do nothing, 1 extend office hours, 2 off-the-shelf portal + PAS, 3 bespoke build, 4 national NHS App capability.","Best scope question: 'Which benefit in the business case does that contribute to?'"],
+ quiz:[Q("'Clinic staff save 20 minutes per day on rescheduling' is which benefit type?",["Cashable financial","Non-cashable financial","Qualitative","Quantifiable non-financial"],1,"Time released but not removed from the cost base."),
+       Q("'DNA rate reduced from 12% to 8%' is…",["Cashable","Qualitative","Quantifiable non-financial","Non-cashable financial"],2,"Measurable but not monetary."),
+       Q("Who owns the business case?",["BA","PM","Sponsor","Finance"],2,"The person accountable for realising the benefits: the Sponsor.")],
+ task:"Build a Northbridge benefits table with at least four benefits, one of each type. Then an options appraisal with four or more options including 'do nothing', noting the main risk of each. State which you would recommend and why.",
+ iq:"What is a business case and who owns it?",
+ ia:"It justifies the investment: problem, options including doing nothing, costs, benefits, risks and a recommendation. The Sponsor owns it; it is often drafted by the PM or BA. For me it matters because it is the reference point for every scope decision afterwards.",
+ vid:"how to write a business case options appraisal"},
+{d:5,m:"M3",t:"The 8-Step BA Process",min:50,
+ ex:["Whatever the project, a BA assignment has the same shape: eight steps.","Context, Objectives, Scope, Plan. Then Elicit, Support build, Support implementation, Assess value.","Steps 1 to 3 decide the value of everything after them. Requirements gathered before objectives are agreed usually get thrown away.","Step 8 is skipped on most real projects. Insisting on it makes you stand out."],
+ pts:["1 Understand the Context · 2 Agree the Objectives · 3 Define the Scope · 4 Plan the Analysis · 5 Elicit and Define Requirements · 6 Support the Build · 7 Support Business Implementation · 8 Assess the Value Created.","Measurable objective: 'Reduce DNA rate from 12% to 8% within six months of go-live'.","BA plan: deliverables and why, who creates/reviews/approves each, elicitation approach & schedule, estimates, assumptions and risks.","Support the build = refinement: walk the team through items, agree AC, reach Definition of Ready.","Get unresolved decisions to the right decision owner rather than making them yourself."],
+ quiz:[Q("What is Step 4?",["Define the scope","Plan the analysis","Elicit requirements","Support the build"],1,"Context, Objectives, Scope, then Plan the analysis."),
+       Q("Your Sponsor can't state the objective in one measurable sentence. What do you do?",["Start stakeholder interviews","Make that your first piece of work","Write user stories","Escalate to the PM"],1,"Getting a measurable objective comes before eliciting."),
+       Q("Which step is skipped most often on real projects?",["Understand the context","Plan the analysis","Assess the value created","Support the build"],2,"Step 8. Being the BA who insists on it is a differentiator.")],
+ task:"Close everything and write the 8 steps from memory. Then write three measurable Northbridge objectives (each with a metric, baseline, target and timeframe).",
+ iq:"How do you start on a new project?",
+ ia:"Orient first: clarify my remit, identify stakeholders, read what exists including what has been tried. Then work with the Sponsor to state objectives measurably. Then scope, especially what is explicitly out. Only then plan the analysis and start eliciting. Jumping to requirements before objectives are agreed usually means rework.",
+ vid:"business analysis process steps new project"},
+{d:6,m:"M3",t:"Defining scope properly",min:60,
+ ex:["Scope is what the project will AND will not cover. Most people stop at a third of the answer.","Product scope is what the solution does. Project scope is the work we will do to deliver it.","The out-of-scope list is more valuable than the in-scope list. It is what stops arguments in month four.","There is no single owner of scope. Describe what each role does instead."],
+ pts:["A scope definition: 1 what is included, 2 activities and tasks, 3 deliverables (producer + approver), 4 explicitly out of scope (permanent or this release?), 5 assumptions, dependencies, constraints.","Scope roles: Sponsor approves major changes; PO manages product priorities; PM manages project scope vs baseline; BA analyses, defines, documents and assesses impact.","Data cleansing and training are the two most commonly assumed and least resourced activities.","Techniques: context diagram, use case boundary, process scope on AS-IS, MoSCoW at capability level.","Then: check against business case, agree in writing, baseline. After that, changes go through change control."],
+ quiz:[Q("'We will migrate five years of appointment history' is…",["Product scope","Project scope","A business rule","A benefit"],1,"It describes work to be done, not what the solution does."),
+       Q("Which activities are most often assumed but not resourced?",["Testing and design","Data cleansing and training","Elicitation and modelling","Hosting and licensing"],1,"Naming activities surfaces the ones nobody budgeted for."),
+       Q("Who 'analyses, defines, documents and assesses the impact of' scope?",["Sponsor","Product Owner","Business Analyst","Project Manager"],2,"That is the BA's contribution.")],
+ task:"Write a full Northbridge scope definition: what's included, activities, a deliverables table (producer + approver), at least SIX explicit out-of-scope items (marked permanent / this release), plus assumptions and dependencies.",
+ iq:"Who owns scope?",
+ ia:"There is no single universal owner. The Sponsor or governance approves major scope decisions; the PO manages product priorities; the PM manages project scope against the baseline; the BA analyses, defines, documents and assesses the impact of scope. Saying that is more accurate than picking one.",
+ vid:"product scope vs project scope out of scope"},
+{d:7,m:"M1–3",t:"Checkpoint: Foundations",min:45,gate:true,
+ ex:["Gateway. Before moving on, prove the foundations stuck.","Recite the 8 steps. Explain BA vs PM vs PO. Classify a benefit honestly.","Then try the recall drill and a mock interview question on this week's topics.","Pass this gateway and you are ready for stakeholders."],
+ pts:["Recall the 8-Step BA Process without notes.","Distinguish BA, PM and PO in one sentence each.","Name the six project variables and four benefit types.","Explain product vs project scope with a Northbridge example."],
+ quiz:[Q("BA vs Product Owner: which owns the backlog and its order?",["BA","Product Owner","Scrum Master","PM"],1,"The PO owns the product backlog and priority; the BA informs."),
+       Q("Which comes first in the 8 steps?",["Agree the objectives","Understand the context","Define the scope","Plan the analysis"],1,"Context first."),
+       Q("Why always include 'do nothing' in options?",["It is cheapest","It gives a baseline to compare against","Regulators require it","It is always recommended"],1,"Without it, nothing to compare.")],
+ task:"Write a one-page Business Analysis plan for Northbridge: deliverables, why each is needed, who approves each, elicitation approach, timescales, and analysis risks.",
+ iq:"What's the difference between a BA and a Project Manager?",
+ ia:"The PM is accountable for delivering to time, cost and quality: plan, schedule, budget, risks. The BA is accountable for the analysis: what problem we solve, what the solution must do, and whether what's delivered meets it. On scope they work closely: the BA analyses and assesses impact, the PM manages against the baseline, the Sponsor approves major changes.",
+ vid:"business analyst vs project manager vs product owner"},
+{d:8,m:"M4",t:"Finding every stakeholder",min:60,
+ ex:["A stakeholder is anyone who can affect, or is affected by, the project.","Classify as internal or external. Everything else is an attribute that can change.","Use the 13-point checklist. Open questions only produce the people you already had in mind.","The ones that hurt most are upstream and downstream system owners nobody identified."],
+ pts:["Attributes: location & time zone, power, interest, attitude, impact, availability.","13 checks: sponsor; users; delivery team; support teams; system & process owners; sales/marketing; regulators; legal/compliance; competitors; vendors; procurement; downstream system owners; upstream system owners.","Cross-cutting: whose targets/budget/headcount change? who must be consulted by law? who tried this before?","Offshore: protect the overlap window, define every term (glossary), make AC complete, write a question log, check data residency with Legal/IG before UAT planning.","Pseudonymised data is still personal data."],
+ quiz:[Q("A sceptic becomes a champion. What changed?",["Their classification","An attribute (attitude)","Their category","Nothing"],1,"Classification (internal/external) is stable; attributes change."),
+       Q("Which checklist items do inexperienced BAs most often miss?",["Sponsor and users","Upstream and downstream system owners","Regulators","Delivery team"],1,"Rows 12 and 13, and they're the most expensive to miss."),
+       Q("Who should decide if masked data can go to offshore testers?",["The BA","The test lead","Data Protection / IG / Legal","The vendor"],2,"Not the BA's judgement. Confirm and write it into NFRs.")],
+ task:"Work through the 13-point checklist for Northbridge and identify at least 16 stakeholders, including one upstream and one downstream system owner and one offshore stakeholder.",
+ iq:"How do you identify stakeholders?",
+ ia:"Systematically, with a checklist rather than an open question: sponsor, users, delivery, support, system and process owners, marketing, regulators, legal and compliance, competitors, vendors, procurement, and upstream and downstream system owners. Then: who loses budget or headcount, who must be consulted by law, who has tried this before.",
+ vid:"stakeholder identification business analysis"},
+{d:9,m:"M4",t:"Power/Interest grid and the register",min:60,
+ ex:["Plot each stakeholder on power and interest. Each quadrant gets a different strategy.","High power, high interest: manage closely. High power, low interest: keep satisfied.","Low power, high interest: keep informed. Low power, low interest: monitor.","It's a two-by-two. No 'Medium'. Score 1–5 in the register and state your threshold."],
+ pts:["Check by logic: people who can hurt you and care = manage closely; can hurt you but aren't paying attention = keep satisfied.","The Data Protection Officer: high power, low current interest, can stop the project late. Engage early.","The grid is a snapshot. Revisit at each stage.","Register fields: ID, name, role, org, internal/external, location, category, interest, power, interest level, quadrant & strategy, attitude, impact, availability, owner.","The register holds personal data. Treat it accordingly."],
+ quiz:[Q("The CIO has high power but low interest. Strategy?",["Manage closely","Keep satisfied","Keep informed","Monitor"],1,"Keep them content and unsurprised; don't over-communicate."),
+       Q("Booking Office Manager: low power, high interest. Strategy?",["Keep informed","Monitor","Keep satisfied","Manage closely"],0,"Communicate regularly. Often your best source of requirements."),
+       Q("A stakeholder seems 'medium' power. What do you do?",["Put them on the line","Score 1–5 in the register, convert to High/Low with a stated threshold","Leave them off","Use a 3x3 grid"],1,"Never put Medium on a two-by-two.")],
+ task:"Place your 16 Northbridge stakeholders on the Power/Interest grid with a one-line justification each, then build the stakeholder register table with all the fields.",
+ iq:"Explain the Power/Interest grid.",
+ ia:"Also called the Mendelow matrix. Power to affect the project against interest in its outcome. High/high: manage closely. High power, low interest: keep satisfied. Low power, high interest: keep informed. Low/low: monitor. It's a snapshot, so I revisit it each stage.",
+ vid:"power interest grid mendelow matrix"},
+{d:10,m:"M4",t:"RACI, comms and difficult people",min:60,
+ ex:["RACI removes ambiguity about who does what.","R does the work. A approves, and there is exactly one A per task.","Match the channel to the quadrant: conversation, written updates, or short no-surprise summaries.","Behind almost every difficult stakeholder is a rational interest. Find it and you find the route."],
+ pts:["R Responsible (doer) · A Accountable (approver, exactly one) · C Consulted (two-way) · I Informed (one-way).","Checks: every row ≥1 R and exactly 1 A; no column all C or all I; use roles not names.","UAT execution: Clinic Lead is R (business users execute); the BA plans, coordinates, triages (S in RASCI).","Difficult types: passive-aggressive → document commitments; antagonistic → redirect to evidence; saboteur → transparency; victim → RACI; absentee → decision deadlines; solutioniser → work back to the need.","Variants: RASCI (Support), RACI-VS (Verify, Sign-off)."],
+ quiz:[Q("How many Accountable people per task?",["At least one","Exactly one","One per team","As many as needed"],1,"A approves, and there must be exactly one."),
+       Q("A stakeholder only talks about a product they've chosen. Approach?",["Ignore it","Take the solution seriously, then work back to the need","Escalate","Agree to it"],1,"That's the 'solutioniser'."),
+       Q("Who is Responsible for executing UAT?",["The BA","Business users (e.g. Clinic Lead)","Developers","PM"],1,"The BA plans and coordinates; business users execute.")],
+ task:"Build a RACI for the Northbridge requirements phase covering at least six deliverables. Then pick your most difficult stakeholder and write a paragraph on how you would engage them.",
+ iq:"What is RACI, and what's the difference between Responsible and Accountable?",
+ ia:"A matrix of tasks against roles. Responsible does the work; Accountable approves it and is answerable for the outcome, and there is exactly one A per task. Consulted gives input two-way; Informed is kept up to date one-way.",
+ vid:"RACI matrix explained example"},
+{d:11,m:"M5",t:"Elicitation techniques",min:60,
+ ex:["Understand the current state before designing the future. The old system encodes years of unwritten rules.","Match the technique to the need and the person. You don't interview 200 patients; you survey them, then interview eight.","Ask open questions most, closed to confirm, probing to find exceptions. Never leading.","The highest-value question: 'What do you do when it goes wrong?'"],
+ pts:["Techniques: interviews, workshops, observation, document analysis, prototyping, surveys, focus groups, scenarios, data analysis, process mining.","Watch-outs: observation → Hawthorne effect; focus groups → groupthink; prototypes → fixation on colours; documents → out of date.","Interview: plan, prepare (send topics ahead), conduct (broad → narrow, listen), follow up within 24h and get notes corrected.","Question types: Open, Closed, Probing, Leading (avoid).","AS-IS gives: real process, workarounds, baseline metrics, credibility."],
+ quiz:[Q("'So you'd want an app, wouldn't you?' is a…",["Probing question","Leading question","Open question","Closed question"],1,"Avoid leading questions entirely."),
+       Q("Best technique to see what people actually do vs what they say?",["Survey","Observation","Focus group","Document analysis"],1,"Watch for the Hawthorne effect."),
+       Q("Why send interview notes back for correction?",["Legal requirement","It's a second, cheaper elicitation","For the PM","To get sign-off"],1,"Corrections surface missed detail.")],
+ task:"Choose three elicitation techniques for Northbridge and justify each against a specific stakeholder group (e.g. patients, booking clerks, Caldicott Guardian).",
+ iq:"What elicitation techniques do you use?",
+ ia:"Depends on what I need and from whom: interviews for depth and senior or sensitive stakeholders; workshops for decisions; observation to see real behaviour; document analysis for rules and regulations; data analysis for volumes and exceptions. Usually combined: observe, workshop to validate the map, then interview on exceptions.",
+ vid:"requirements elicitation techniques business analyst"},
+{d:12,m:"M5",t:"Running a workshop",min:60,
+ ex:["Use a workshop when you need decisions, conflict resolved, or shared understanding fast.","Before: objectives, outputs, decision-makers (not deputies), agenda a week ahead, an independent scribe.","During: show a deliberately imperfect draft and invite correction. Manage dominant voices. Use a parking lot.","After: circulate within 24 hours, track actions to completion, thank people."],
+ pts:["Above about twelve people, facilitation gets very hard.","Complementary techniques: affinity diagrams, Five Whys, dot voting.","Failures: no objective; deputies who can't decide; silence mistaken for agreement; no follow-up; too many people.","Summarise decisions and actions before anyone leaves."],
+ quiz:[Q("Best way to open an AS-IS mapping workshop?",["Ask 'how does it work?'","Present a draft map and invite correction","Let the senior person talk","Start with solutions"],1,"A draft on the wall gets more than an open question."),
+       Q("When should outputs be circulated?",["Within 24 hours","End of week","At sign-off","Never"],0,"While fresh, for correction."),
+       Q("Common failure?",["Using a scribe","The decision-makers sent deputies","A parking lot","Dot voting"],1,"Deputies often can't decide.")],
+ task:"Write a two-hour AS-IS process mapping workshop agenda for Northbridge's telephone booking: objectives, participants (by role), timed agenda items, and the outputs you must leave with.",
+ iq:"How do you run a workshop?",
+ ia:"Before: objectives and outputs, the real decision-makers, agenda in advance. During: present a draft for correction, manage dominant voices, draw out quiet ones, park off-topic issues, summarise decisions and actions. After: circulate within a day for correction and track actions.",
+ vid:"how to facilitate requirements workshop"},
+{d:13,m:"M5",t:"SWOT, PESTLE, MOST, CATWOE",min:60,
+ ex:["Strategic techniques are for doing, not reciting.","MOST tests whether the project should exist. PESTLE finds requirements nobody mentions.","CATWOE and SWOT frame whose problem it is. When stakeholders disagree, the difference is usually in W, the worldview.","The output isn't the diagram. It's a constraint, a risk or a requirement on a managed list."],
+ pts:["SWOT: internal Strengths/Weaknesses, external Opportunities/Threats. Run as a 45-min workshop, silent writing first.","PESTLE: Political, Economic, Social, Technological, Legal, Environmental. Most findings become constraints or NFRs (UK GDPR, DPIA, WCAG 2.2 AA).","MOST: Mission, Objectives, Strategy, Tactics, top-down alignment.","CATWOE: Customers, Actors, Transformation, Worldview, Owner, Environment.","Don't run them all. Pick the one that answers your question."],
+ quiz:[Q("Stakeholders keep producing contradictory requirements. Which technique diagnoses why?",["PESTLE","CATWOE, compared per party","MOST","Gap analysis"],1,"The difference is almost always the Worldview."),
+       Q("Most productive technique for finding unmentioned requirements?",["SWOT","PESTLE","MOST","Fishbone"],1,"A systematic checklist of external factors."),
+       Q("In CATWOE, who is the Owner?",["Who performs the work","Who can stop or authorise it","Who benefits","The vendor"],1,"Northbridge: Director of Operations.")],
+ task:"Run a PESTLE on Northbridge, then convert every finding into a constraint, NFR or risk (one line each). Bonus: fill in CATWOE twice, once for the Director of Operations and once for a sceptical consultant.",
+ iq:"How would you use PESTLE on a project?",
+ ia:"Early, as a checklist workshop with compliance present for Legal. I convert each finding the same day into a constraint, NFR or risk. On a patient booking service, Legal gives UK GDPR, a DPIA and WCAG 2.2 AA; Social (varying digital literacy) keeps the phone route open.",
+ vid:"PESTLE SWOT CATWOE business analysis"},
+{d:14,m:"M5",t:"Root cause, gap analysis + checkpoint",min:75,gate:true,
+ ex:["Five Whys: keep asking why until you reach a cause you can act on. Not literally five.","At Northbridge, the 12% DNA rate traces to: the PAS holds no verified mobile number for most patients.","That's cheaper than 'build an app'. Root cause changes the first requirement.","Gap analysis turns AS-IS vs TO-BE into a table of actions a manager can use."],
+ pts:["Fishbone (Ishikawa): People, Process, Systems, Data, Policy, Environment. Use when Five Whys keeps branching. Rank causes and get data on the top three.","Gap table columns: Element · AS-IS · TO-BE · Gap · Action.","AS-IS output: process models, pain points with volumes, rules, systems & data, baseline metrics, workarounds.","Stop before 'because the NHS is underfunded'."],
+ quiz:[Q("Root cause of Northbridge DNAs in the manual?",["Patients are careless","No electronic notification and no verified mobile number in PAS","Clinics too far","Not enough staff"],1,"It lands on contact data, not an app."),
+       Q("When should you switch from Five Whys to fishbone?",["Always","When Five Whys keeps branching","Never","When there's one cause"],1,"Parallel causes need categories."),
+       Q("Gap analysis compares…",["Two vendors","Current state to desired state","Budget to actuals","Risks to issues"],1,"Then defines actions to close the difference.")],
+ task:"Do a Five Whys on 'clinic slots go unfilled even when the waiting list is long'. Then produce a gap analysis table with at least six rows (Element, AS-IS, TO-BE, Gap, Action).",
+ iq:"Tell me about a difficult stakeholder.",
+ ia:"Use STAR: situation, their actual interest, what you did, outcome. Never call them unreasonable. The strongest answer shows you found a legitimate concern under the difficult behaviour and addressed it.",
+ vid:"five whys root cause analysis fishbone gap analysis"},
+{d:15,m:"M6",t:"Requirements: the hierarchy",min:75,
+ ex:["A requirement states WHAT is needed, not how. And it must be testable.","Hierarchy: business, stakeholder, solution, transition.","Solution requirements split into functional (what it does) and non-functional (how well).","Business requirements do NOT split into FR and NFR. They're met by them. This is the commonest error."],
+ pts:["Business (Sponsor): reduce DNA 12% → 8% in six months.","Stakeholder: 'As a booking clerk I need full appointment history…'.","Solution: FR 'patient can cancel up to 24h before'; NFR 'loads in 2s for 95% at 500 users'.","Transition: migrate 340,000 records; four weeks parallel running; train 42 staff.","Document split: General, Technical, Functional, Non-functional. General/Technical are usually NFRs or constraints in another section.","Constraints: business (deadline, £480k cap), technical (PAS API), regulatory (WCAG 2.2 AA, UK GDPR)."],
+ quiz:[Q("'Run both booking channels in parallel for four weeks' is a…",["Business requirement","Transition requirement","Functional requirement","Business rule"],1,"Temporary, needed to move from old to new."),
+       Q("'The system shall use an Oracle database' is…",["A functional requirement","A design decision, unless it's a genuine constraint","An NFR","A business rule"],1,"Requirements state what, not how."),
+       Q("In an interview, lead with…",["The four-way document split","The hierarchy, then mention the document split","Only FR/NFR","MoSCoW"],1,"Showing both is the strongest answer.")],
+ task:"Write for Northbridge: one business requirement, two stakeholder requirements, six functional requirements. Label each with its hierarchy level and document section.",
+ iq:"How do you categorise requirements?",
+ ia:"Two ways. By level: business (outcome), stakeholder (what a group needs), solution split into functional and non-functional, and transition (temporary, e.g. migration). In documents I organise into general, technical, functional and non-functional sections. Constraints and business rules recorded separately.",
+ vid:"types of requirements business stakeholder solution transition"},
+{d:16,m:"M6",t:"NFRs and business rules",min:75,
+ ex:["Non-functional requirements are where projects fail late and expensively.","Work through the categories one by one. Security, performance and availability are only the start.","A business rule exists independently of any system. It applies to the phone process too.","A rule that names a channel or system has become a requirement."],
+ pts:["NFR categories: Performance, Scalability, Availability, Reliability, Recoverability (RTO/RPO), Security, Privacy, Accessibility, Usability, Auditability, Maintainability, Interoperability, Localisation, Compliance, Resilience.","Good NFR: 'slot search within 3s for 95% of requests at 500 concurrent users'.","Accessibility: WCAG 2.2 AA, screen readers, 400% zoom.","BR-014: cancel up to 24h before. BR-015: three DNAs in 12 months → referred to GP. BR-016: under-16s cannot self-book.","Rules catalogue: ID, rule, source, owner, rationale. Rules get reused and traced."],
+ quiz:[Q("'If the SMS gateway is down, bookings still complete and reminders queue' is which NFR?",["Reliability","Resilience","Availability","Performance"],1,"Behaviour under partial failure."),
+       Q("'RTO 4 hours, RPO 15 minutes' is…",["Recoverability","Scalability","Auditability","Usability"],0,"Recovery Time and Recovery Point Objectives."),
+       Q("'A patient may hold only one appointment per clinic per day' is a…",["Functional requirement","Business rule","NFR","Constraint"],1,"It exists whether or not there's a system.")],
+ task:"Write eight Northbridge NFRs covering at least five categories, each measurable. Then extract five business rules into a rules catalogue (ID, rule, source, owner, rationale).",
+ iq:"Give me some examples of non-functional requirements.",
+ ia:"Performance: slot search within 3s for 95% at 500 users. Availability: 99.5% 06:00–00:00. Security: NHS Login, encryption in transit and at rest. Accessibility: WCAG 2.2 AA, 400% zoom. Auditability: every change logged with user, timestamp, before/after, kept 8 years. Resilience: bookings complete if SMS is down.",
+ vid:"non functional requirements examples"},
+{d:17,m:"M6",t:"SMART and requirement quality",min:60,
+ ex:["SMART is the quick test: Specific, Measurable, Achievable, Relevant, Time-bound.","'The system should be fast and user friendly' fails every letter.","Passing SMART doesn't make a requirement complete. Check the full quality list too.","Not every requirement has a T. Say so rather than inventing one."],
+ pts:["Full quality: Atomic, Complete, Consistent, Unambiguous, Testable, Traceable, Feasible, Necessary, Prioritised, Correct, Concise.","'Avoid and' is really about atomicity.","Banned words: user friendly, fast, appropriate, as required, etc.","Problems: ambiguity, scope creep, gold plating, conflict, missing, unmeasurable, unprioritised, solutioning, undocumented assumptions.","Before closing an area, ask of each step: what if it fails, what if data is missing, who can override?"],
+ quiz:[Q("'Features nobody asked for' is called…",["Scope creep","Gold plating","Solutioning","Ambiguity"],1,"Prevent by challenging necessity."),
+       Q("SMART 'R' means…",["Realistic","Relevant: traces to a business objective","Reviewed","Recorded"],1,"Which objective does this serve?"),
+       Q("A requirement contains 'and' linking two behaviours. Which quality is at risk?",["Concise","Atomic","Correct","Feasible"],1,"It may be two requirements needing separate tests.")],
+ task:"Take your six functional requirements from Day 15 and score each against SMART (letter by letter). Rewrite the weakest two until they pass, and check them for atomicity.",
+ iq:"What makes a good requirement?",
+ ia:"Quick test: SMART: specific (one reading), measurable (testable), achievable, relevant (traces to an objective), time-bound where timing applies. Beyond that: atomic, consistent, states what not how, prioritised, traceable. If I can't describe a test, it isn't finished.",
+ vid:"how to write good requirements SMART"},
+{d:18,m:"M6",t:"The 5-Stage Cycle and MoSCoW",min:60,
+ ex:["Five stages: Identify stakeholders, Elicit, Analyse, Document, Validate.","Requirements management runs underneath all five. It is not a sixth stage.","Verification: did we write it correctly? Validation: did we write the correct thing?","MoSCoW: Must, Should, Could, Won't have this time."],
+ pts:["Cycle is iterative: validation often sends you back to elicitation.","Must: no value without it, legal or unsafe without it. Should: painful, workaround exists. Could: dropped first. Won't: agreed out for THIS delivery, recorded.","Must ≈ ≤60% of effort, ~20% Should, ~20% Could. Should/Could are contingency.","Test: 'If this were the only thing not delivered, would you still go live?' If yes, not a Must.","Others: Kano, weighted scoring, Cost of Delay/WSJF, dot voting, value vs effort."],
+ quiz:[Q("'Won't have' means…",["Rejected forever","Wish list","Agreed out for this delivery, recorded, may come later","Low priority"],2,"Won't have THIS TIME."),
+       Q("Max share of effort for Must-haves (DSDM)?",["About 60%","About 80%","100%","About 40%"],0,"Leaves contingency."),
+       Q("'Have we written the correct thing?' is…",["Verification","Validation","Baselining","Traceability"],1,"Validation = right thing; verification = written right.")],
+ task:"Apply MoSCoW to your Northbridge functional requirements, keeping Musts near 60% of effort. Justify each Must with the 'would you still go live?' test.",
+ iq:"Talk me through your requirements process.",
+ ia:"Five stages: identify who provides and approves; elicit with the right technique; analyse: categorise, decompose, find conflicts and gaps, prioritise; document in the right format; validate and baseline. Iterative. Underneath all five, requirements management: versioning, baselining, status, traceability, change control.",
+ vid:"MoSCoW prioritisation explained"},
+{d:19,m:"M6",t:"User stories that hold up",min:75,
+ ex:["A user story is a placeholder for a conversation, not a specification.","As a… I want… so that… The 'so that' carries the why. Don't drop it.","Three Cs: Card, Conversation, Confirmation.","Never split by technical layer. 'Build the database' can't be demonstrated at a Sprint Review."],
+ pts:["INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.","Hierarchy: Epic → Feature → Story → Task.","Weak: 'a dropdown of clinics'. Better: 'see only clinics my referral is valid for, so I don't book one that gets cancelled'.","Split by: workflow steps, business rule variations, happy path then exceptions, data variations, CRUD, interface, effort."],
+ quiz:[Q("Which INVEST letter does 'the team can size it' map to?",["I","E","S","N"],1,"Estimable; if not, more analysis or a spike."),
+       Q("Which is a BAD split?",["Happy path then exceptions","By CRUD operation","Database story then UI story","By business rule variation"],2,"Technical layers aren't independently valuable."),
+       Q("The 'Confirmation' C is…",["Sign-off","Acceptance criteria","The PO","The Sprint Review"],1,"Determines when it's done.")],
+ task:"Write one Northbridge epic and split it into at least six user stories. Label which splitting pattern you used for each, and check each against INVEST.",
+ iq:"How do you split a large story?",
+ ia:"By workflow step, business rule variation, happy path then exceptions, data variation, or CRUD operation. I avoid splitting by technical layer, because 'build the database' isn't independently valuable and can't be demonstrated.",
+ vid:"how to write user stories INVEST splitting"},
+{d:20,m:"M6",t:"Acceptance criteria, backlog and RTM",min:90,
+ ex:["Acceptance criteria are the BA's most important Agile deliverable.","Given a context, When an action occurs, Then the expected outcome.","Cover the exceptions: outside policy, system unavailable, audit.","An RTM links each requirement up to its objective and down to tests. Both directions."],
+ pts:["Good AC: written before dev, exceptions covered, what not how, independently verifiable, include NFRs, agreed by PO, dev and tester.","One AC that restates the story = no analysis done.","Backlog = ordered, DEEP: Detailed appropriately, Estimated, Emergent, Prioritised.","Estimation varies: story points, T-shirt, ideal days, #NoEstimates.","Requirement states: Draft → Under review → Approved → Baselined → In build → Delivered → Verified (or Rejected, Deferred, Changed via CR).","Baselining is the single most important act in requirements management."],
+ quiz:[Q("What does the 'Then' clause hold?",["Starting context","The action","Expected outcome","The user"],2,"Given/When/Then maps straight to test cases."),
+       Q("Bidirectional traceability lets you…",["Go from objective to test and from a failed test back to the objective at risk","Version documents","Estimate","Prioritise"],0,"That's what makes the RTM live."),
+       Q("Is requirements management a 6th stage?",["Yes, after validate","No, it runs underneath all five","Only in Waterfall","Only in Agile"],1,"It starts with the first requirement written.")],
+ task:"Write Given/When/Then AC for three of your stories, covering exceptions. Build an ordered backlog with point estimates. Then build an RTM: Req ID, requirement, objective, priority, source, design ref, test case, status.",
+ iq:"How do you write acceptance criteria?",
+ ia:"Usually Given/When/Then. Written before development, covering exception paths as well as the happy path, verifiable, agreed with the PO, developer and tester, and including relevant non-functionals so accessibility and audit logging aren't retrofitted.",
+ vid:"given when then acceptance criteria examples"},
+{d:21,m:"M7",t:"BPMN 2.0 + checkpoint",min:90,gate:true,
+ ex:["BPMN is the international standard (ISO/IEC 19510). Flowcharts have no agreed meaning.","Events are circles: thin border start, double intermediate, thick end.","Gateways route. They do not perform work.","A pool is a separate participant. A lane is a role inside it. Sequence flow stays inside a pool; message flow crosses between pools."],
+ pts:["Markers: envelope message, clock timer, lightning error, triangle signal, upward arrow escalation, pentagon multiple, arrow link.","Northbridge: the Trust process begins with a message start event (patient's request arrives).","Neither BPMN nor UML mandates orientation.","UML activity diagrams with swimlanes work too; choose on house convention and event richness.","Model the exception paths. That's where the requirements are."],
+ quiz:[Q("Communication between the Patient pool and the Trust pool uses…",["Sequence flow","Message flow","Association","A lane"],1,"Sequence flow can't cross pools."),
+       Q("A thick-bordered circle is…",["Start event","Intermediate event","End event","Gateway"],2,"Thin start, double intermediate, thick end."),
+       Q("The triangle marker means…",["Escalation","Signal","Multiple","Error"],1,"Signal = triangle; escalation = upward arrow; pentagon = multiple.")],
+ task:"Draw a BPMN AS-IS model (use draw.io, Bizagi or paper) of Northbridge telephone booking: Patient and Trust pools, lanes in the Trust pool, at least two exception paths. Annotate with volumes and timings you state as assumptions. Paste a description of it here for feedback.",
+ iq:"What's the difference between a pool and a lane?",
+ ia:"A pool is a separate participant with its own process, typically a different organisation. A lane subdivides a pool, usually a role or system. Sequence flow works within a pool; communication between pools must be message flow.",
+ vid:"BPMN 2.0 tutorial pools lanes gateways events"},
+{d:22,m:"M7",t:"TO-BE and the 5-Step Improvement Cycle",min:75,
+ ex:["Improvement work has five steps: understand and map, analyse, design TO-BE, implement, review and measure.","Step 1 has two halves, and people skip the first: understand the ask and why now.","Triage every TO-BE change into technical and non-technical. Most improvements are both.","Non-technical change can usually go first and buys credibility while the build happens."],
+ pts:["Step 1 questions: what exactly was asked and by whom; why now; problem behind the request; measurable outcome; process scope; what's been tried; fixed constraints.","Take baseline measurements in Step 1, or Step 5 is impossible.","Analyse: find waste and root causes → prioritised problem list with evidence.","An improvement initiative is a project, governed by the 8-step process. Triage splits the work inside it."],
+ quiz:[Q("Step 3 of the improvement cycle?",["Implement","Design TO-BE and triage changes","Analyse","Review"],1,"Output: TO-BE model and a change list split technical/non-technical."),
+       Q("Why capture baselines in Step 1?",["For the business case only","Without them you can't prove improvement in Step 5","Regulators require","To size stories"],1,"Measure against the Step 1 baseline."),
+       Q("Which change usually goes first?",["Technical","Non-technical","Neither","Both at once always"],1,"Faster, and builds credibility.")],
+ task:"Produce the TO-BE model for Northbridge online booking, then a 5-step improvement summary naming at least four wastes in the AS-IS, and triage your changes into technical vs non-technical.",
+ iq:"Tell me about a process you improved.",
+ ia:"Structure it on the 5 steps: the ask and why, the AS-IS with baseline numbers, the waste and root causes found, the TO-BE and how changes split technical/non-technical, implementation (pilot first), and the measured result against baseline.",
+ vid:"as-is to-be process improvement business analyst"},
+{d:23,m:"M8",t:"Use cases, UML, personas, wireframes",min:90,
+ ex:["A use case specifies an interaction between an actor and the system: pre- and postconditions, main, alternative and exception flows.","On the diagram it's an ellipse. «include» points to the included use case. «extend» points to the base.","Personas from research turn abstract arguments into concrete constraints.","Keep early wireframes rough. Use them to elicit, not only to specify."],
+ pts:["Use case vs story: stories are conversation placeholders for iterative delivery; use cases suit precise up-front spec (regulated, fixed-price). Not mutually exclusive.","UML a BA uses constantly: use case, activity. Regularly: class (conceptual data), state machine (appointment lifecycle).","Recognise but rarely produce: component, deployment, object, timing.","Invented personas just encode your assumptions."],
+ quiz:[Q("Direction of «extend»?",["Points to the extending use case","Points to the base use case","No arrow","Bidirectional"],1,"«include» → included; «extend» → base."),
+       Q("Best UML diagram for an appointment's lifecycle?",["Class","State machine","Deployment","Use case"],1,"States and transitions of one thing."),
+       Q("Use cases are best suited to…",["Fast discovery","Precise up-front spec, e.g. regulated or fixed-price","Retrospectives","Story pointing"],1,"Detail up front.")],
+ task:"Write a use case spec for 'Book Appointment' with at least two alternative and two exception flows. Then build a persona for a user unlike yourself and map their end-to-end journey.",
+ iq:"What's the difference between a use case and a user story?",
+ ia:"A story is a short placeholder for a conversation, from the user's view, with AC added in refinement. A use case is a fuller specification with preconditions, postconditions and main, alternative and exception flows. Stories suit iterative delivery; use cases suit precise up-front spec. They aren't mutually exclusive.",
+ vid:"use case diagram include extend explained"},
+{d:24,m:"M9",t:"Glossary, ERD and data dictionary",min:75,
+ ex:["Data is now core BA work.","A glossary stops one word meaning two things, and offshore teams depend on it.","An ERD shows entities, relationships, cardinality and optionality.","A many-to-many relationship usually hides a missing entity."],
+ pts:["Data dictionary per item: meaning, format, rules, source.","Conceptual ERD for Northbridge: Patient, Appointment, Clinic, Slot, Referral, Site, Clinician…","Glossary entries: DNA, PAS, NHS Number, Caldicott Guardian, slot, clinic…","Cardinality = how many; optionality = must or may."],
+ quiz:[Q("A many-to-many between Patient and Clinic usually means…",["It's correct","A missing entity (e.g. Appointment)","Bad data","You need a lane"],1,"Resolve it with a linking entity."),
+       Q("Why does the glossary matter more offshore?",["It doesn't","No shared business context: terms must be defined","Legal reasons","For estimates"],1,"Module 4 and 9 both stress it."),
+       Q("A data dictionary defines…",["Process steps","Meaning, format, rules and source of each data item","Test cases","Stakeholders"],1,"Per attribute.")],
+ task:"Produce a Northbridge glossary of 12+ terms, a conceptual ERD with 6+ entities (describe relationships with cardinality), and a data dictionary for one entity with 8+ attributes.",
+ iq:"What is a data dictionary?",
+ ia:"A catalogue defining each data item: business meaning, format, length, valid values and validation rules, mandatory or optional, source and owner. It's what lets developers, testers and migration teams use data consistently.",
+ vid:"ERD entity relationship diagram cardinality business analyst"},
+{d:25,m:"M9",t:"Mapping, migration, integration + SQL",min:90,
+ ex:["A source-to-target mapping is the most portable data artefact a BA produces.","Field by field: source, target, transformation rule, validation.","Profile legacy data early. Assumptions about its quality are always optimistic.","For every integration, specify failure behaviour and the business fallback."],
+ pts:["Migration shape: profile → agree scope → cleanse → map → trial loads → reconcile (row counts, control totals, business sampling).","API: a defined interface for one system to request data or an action from another.","Integration spec: trigger, data exchanged, sync/async, volumes, response times, failure behaviour, fallback.","SQL to learn: SELECT, FROM, WHERE, JOIN, GROUP BY, ORDER BY, COUNT, SUM."],
+ quiz:[Q("Where are the 'real requirements' of an integration usually?",["Happy path","Failure behaviour","Field names","Hosting"],1,"What happens when it fails, and the business fallback."),
+       Q("Migration reconciliation uses…",["Gut feel","Row counts, control totals and business-verified sampling","Story points","RACI"],1,"Exactly as Module 9 describes."),
+       Q("Which SQL clause aggregates rows by a column?",["WHERE","ORDER BY","GROUP BY","JOIN"],2,"With COUNT or SUM.")],
+ task:"Build a source-to-target mapping of 10+ rows for PAS → online booking, with at least three non-trivial transformation rules and one target field with no source. Then write SQL to count DNAs per clinic last month.",
+ iq:"Have you worked on a data migration?",
+ ia:"Describe the shape: profiling legacy data first, agreeing scope, cleansing before the move, field-by-field STTM with transformation and validation rules, trial loads, reconciliation by row counts, control totals and sampling. Name a specific problem found in profiling and what you did.",
+ vid:"source to target mapping data migration business analyst"},
+{d:26,m:"M10",t:"Waterfall, Agile, Scrum, Kanban",min:60,
+ ex:["Delivery approach comes after analysis skills on purpose. The analysis is the same in every container.","Waterfall: sequential, baselined up front, business sees it late. Agile: iterative, requirements evolve.","Scrum has three accountabilities, five events and three artefacts.","Most real organisations run hybrid. Saying so is credible."],
+ pts:["Accountabilities: Product Owner, Scrum Master, Developers. There's no BA role in Scrum.","Five events: the Sprint, Sprint Planning, Daily Scrum (15 min), Sprint Review, Retrospective. Refinement is NOT an event.","Planning: PO proposes value, whole team defines the Sprint Goal, Developers decide how much to take.","Artefacts → commitments: Product Backlog → Product Goal; Sprint Backlog → Sprint Goal; Increment → Definition of Done.","Kanban: visualise, limit WIP, manage flow; lead time, cycle time, throughput."],
+ quiz:[Q("Who decides how much work goes into a Sprint?",["Scrum Master","Product Owner","The Developers","The BA"],2,"The PO proposes; the Developers decide capacity."),
+       Q("Which is NOT a Scrum event?",["Sprint","Backlog refinement","Daily Scrum","Retrospective"],1,"Refinement is continuous, not one of the five."),
+       Q("Kanban's key metrics?",["Velocity","Cycle time and throughput","Story points","Burndown only"],1,"Flow-based.")],
+ task:"Write half a page arguing Waterfall for Northbridge and half a page arguing Agile. Then recommend one (or hybrid) and say why. The reasoning is what's assessed.",
+ iq:"What are the Scrum events, and who decides what goes into a sprint?",
+ ia:"Five: the Sprint (container), Sprint Planning, Daily Scrum, Sprint Review, Retrospective. In Planning the PO proposes how value could increase, the whole team defines the Sprint Goal, and the Developers decide how much they can take on. Refinement is continuous, not an event, and it's where most BA work happens.",
+ vid:"scrum events explained scrum guide"},
+{d:27,m:"M11",t:"User Acceptance Testing",min:90,
+ ex:["UAT asks 'can we run our business with this?' System testing asks 'does it match the spec?'","Business users execute. The BA plans, writes scenarios, prepares data, coordinates, triages and reports.","Severity is impact. Priority is urgency. They can differ both ways.","Defect or change? Trace back to the baselined requirement."],
+ pts:["Test levels: unit (devs), integration, system (test team), UAT (business).","Plan: scope, approach, entry and exit criteria, agreed before UAT starts.","Scenarios: happy, alternative, exception, rules, boundaries, NFRs, migrated data, regression.","Report coverage by requirement priority, not raw pass rate.","Sign-off = informed acceptance of documented residual risk."],
+ quiz:[Q("A typo on the launch landing page is…",["High severity, low priority","Low severity, possibly high priority","Not a defect","A change request"],1,"Customer-facing at launch."),
+       Q("System does what was baselined, but the business now wants something else. That's…",["A defect","A change request","A risk","An issue"],1,"Goes through change control."),
+       Q("Who performs UAT?",["Developers","Test team","Business users","PM"],2,"In business language, on business scenarios.")],
+ task:"Write a Northbridge UAT plan (scope, approach, entry and exit criteria), 15 test scenarios covering happy paths, exceptions, rules, boundaries and NFRs, and one full defect report for a realistic failure.",
+ iq:"What is UAT and what's your role in it?",
+ ia:"Where the business confirms the solution lets them run their business. I plan it (scope, entry and exit criteria), write scenarios and test cases from requirements and AC, arrange data and testers, coordinate execution, run daily defect triage, report coverage by priority, and drive to documented sign-off with residual risk explicit.",
+ vid:"user acceptance testing business analyst role"},
+{d:28,m:"M12",t:"Change control and adoption",min:75,
+ ex:["Two different things are called 'change management'.","Change control governs amendments to baselines. Business change management governs people adopting the new way.","Delivered is not adopted. Benefits come from use.","ADKAR diagnoses why adoption is failing. More training doesn't fix a Desire problem."],
+ pts:["CR process: confirm it's a change (not defect/clarification) → log → impact assess → options to board → decide → update baseline, RTM, tests, training → communicate.","Impact across: requirements, effort, schedule, data, integrations, testing, compliance, training, benefits, plus the cost of doing nothing.","Options to the board: now, later, reduced, decline. Present neutrally.","ADKAR: Awareness → communicate; Desire → address losses; Knowledge → train; Ability → coach; Reinforcement → measure, remove old route.","Business readiness turns opinion into evidence. Then hypercare."],
+ quiz:[Q("Clerks were trained but still don't use the new console because they fear losing jobs. ADKAR gap?",["Knowledge","Desire","Awareness","Ability"],1,"More training won't fix it."),
+       Q("First step on receiving a change request?",["Log it and build it","Check it's genuinely a change, not a defect","Send to board","Reject"],1,"Trace to the baseline."),
+       Q("Change control vs change management?",["Same thing","Control = baseline amendments; management = adoption","Control = people","Management = CRs"],1,"Both matter.")],
+ task:"Write a change request for 'patients can add a note when cancelling' with a full impact assessment. Then diagnose, using ADKAR, why trained booking clerks aren't using the new console.",
+ iq:"How do you handle a change request?",
+ ia:"Check it's a genuine change by tracing to the baselined requirement. Log it, assess impact across requirements, effort, schedule, data, integrations, testing, compliance, training and benefits, including doing nothing. Present options to the board neutrally. If approved, update baseline, RTM, tests and training, and communicate.",
+ vid:"change request impact assessment ADKAR"},
+{d:29,m:"M13–14",t:"Risk, RAID and benefits",min:90,
+ ex:["A risk is uncertain and future. An issue has already happened.","Five phases: identify, analyse, evaluate, treat, monitor and review.","Write risks as cause, event, effect. 'Resource risk' says nothing.","Most benefits are realised after the project closes. A BA who talks about benefits realisation stands out."],
+ pts:["Risk example: Because clinical SMEs also deliver clinics [cause], they may miss workshops [event], delaying sign-off and go-live [effect].","Treatments: avoid, reduce, transfer, accept, share. Owner, prevention plan, contingency plan, trigger.","RAID: Risks, Assumptions (risks with hidden uncertainty), Issues, Dependencies + a decision log.","Benefit profile: ID, description, type, objective, baseline, target, measure, owner, start, frequency, dependencies, value.","Limiters of value are usually organisational: untrained, old process running, policy not updated, poor data."],
+ quiz:[Q("Which phase do registers most often skip?",["Identify","Treat","Monitor and review","Analyse"],2,"It's what makes the register a management tool."),
+       Q("An assumption is best described as…",["An issue","A risk with the uncertainty hidden","A dependency","A decision"],1,"That's why it goes in RAID."),
+       Q("Buying insurance against a supplier failure is which response?",["Avoid","Transfer","Accept","Reduce"],1,"Moves the impact to another party.")],
+ task:"Write eight Northbridge risks in cause-event-effect form across four categories, score them on a 5×5 matrix, and complete full entries for three. Then write a benefit profile for 'reduced DNA rate'.",
+ iq:"What's the difference between a risk and an issue?",
+ ia:"A risk is an uncertain future event that would affect objectives if it occurred; an issue has already happened. A risk that materialises becomes an issue. Risks get prevention and contingency; issues get resolution. I also track assumptions and dependencies in RAID.",
+ vid:"RAID log risk register cause event effect"},
+{d:30,m:"M15–17",t:"Tools, portfolio and the interview",min:120,gate:true,end:true,
+ ex:["Recruiters filter on tools. Be able to say concretely what you did in each.","'I built a JQL filter to report Must-have coverage' beats 'I have used Jira'.","Your portfolio is the difference between saying you understand an RTM and putting one on the table.","STAR: Situation, Task, Action, Result. Most of the answer is Action. Say 'I', not 'we'."],
+ pts:["Jira: epics, stories, parent links, JQL. Confluence for docs. Azure DevOps: Epic → Feature → Story, WIQL, Test Plans.","Modelling: Visio, Lucidchart, draw.io, Miro, Bizagi, Camunda, Figma. Learn one BPMN tool properly.","Data: SQL basics, Excel pivots/XLOOKUP/COUNTIFS, read Power BI/Tableau.","Describe training work honestly: project-based training, simulated project, portfolio experience. Never claim you worked for Northbridge.","CV pattern: numbers, artefacts, outcomes."],
+ quiz:[Q("In STAR, which part should be most of the answer?",["Situation","Task","Action","Result"],2,"Invert the common failure of a long Situation."),
+       Q("How should you describe the practical project on a CV?",["As paid employment","As project-based training / portfolio experience","As work for Northbridge NHS Trust","Leave it off"],1,"Honest portfolio beats inflated CV."),
+       Q("Which JQL finds open stories in project NBB?",["project = NBB AND issuetype = Story AND status != Done","SELECT * FROM NBB","status = open","project NBB stories"],0,"From Module 15.")],
+ task:"Final exam. Write three CV bullet points describing your Northbridge portfolio honestly using the 'numbers, artefacts, outcomes' pattern. Then go to Mock interview and answer 5 random questions.",
+ iq:"Walk me through a project you have worked on.",
+ ia:"Use the 8 steps as your skeleton: context and your remit, the measurable objective, scope and what was out, how you planned the analysis, the requirements and models you produced (name artefacts), how you supported build and UAT, implementation, and how value was measured. Say 'I', give numbers, and be honest that it was a training project if it was.",
+ vid:"business analyst interview questions and answers STAR"}
+];
+
+const PROCESSES=[
+ {id:"8step",name:"8-Step BA Process",src:"Module 3",steps:["Understand the Context","Agree the Objectives","Define the Scope","Plan the Analysis","Elicit and Define Requirements","Support the Build","Support Business Implementation","Assess the Value Created"]},
+ {id:"5req",name:"5-Stage Requirements Cycle",src:"Module 6",steps:["Identify stakeholders","Elicit","Analyse","Document","Validate"]},
+ {id:"5imp",name:"5-Step Improvement Cycle",src:"Module 7",steps:["Understand the ask and map the current process","Analyse the current process","Design the TO-BE and triage changes","Implement the change","Review and measure"]},
+ {id:"5risk",name:"5 Phases of Risk Management",src:"Module 13",steps:["Identify","Analyse","Evaluate","Treat","Monitor and review"]},
+ {id:"adkar",name:"ADKAR",src:"Module 12",steps:["Awareness","Desire","Knowledge","Ability","Reinforcement"]},
+ {id:"star",name:"STAR",src:"Module 17",steps:["Situation","Task","Action","Result"]}
+];
+
+const BANK={
+ "Role":["What does a Business Analyst do?","What is the difference between a BA and a Project Manager?","What is the difference between a BA and a Product Owner?","What makes a good Business Analyst?","Walk me through a project you have worked on."],
+ "Approach":["What is the difference between Waterfall and Agile?","What are the Scrum events, and who decides what goes into a sprint?","What is the difference between Scrum and Kanban?","What does a BA do on a Scrum team?","Have you worked in a hybrid environment?"],
+ "Stakeholders":["How do you manage stakeholders?","Explain the Power/Interest grid.","What is RACI, and what is the difference between Responsible and Accountable?","Tell me about a difficult stakeholder.","How do you handle conflicting requirements between two senior stakeholders?"],
+ "Requirements":["How do you elicit requirements?","How do you categorise requirements?","What is the difference between a functional and a non-functional requirement?","Give me some examples of non-functional requirements.","What is a business rule, and how does it differ from a requirement?","How do you prioritise requirements?","What does \"Won't have\" mean in MoSCoW?","What makes a good requirement?","What is a Requirements Traceability Matrix and why do you use one?","How do you handle scope creep?"],
+ "Modelling":["What modelling notations do you use?","What is the difference between a pool and a lane in BPMN?","What is the difference between «include» and «extend»?","What is the difference between a use case and a user story?","How do you split a large user story?","How do you write acceptance criteria?"],
+ "Data":["Have you worked on a data migration?","What is a data dictionary?","What is source-to-target mapping?","What is an API and why does it matter to you?","Can you write SQL?"],
+ "Testing & change":["What is UAT and what is your role in it?","What is the difference between severity and priority?","How do you decide whether something is a defect or a change request?","How do you handle a change request?"],
+ "Risk & value":["What is the difference between a risk and an issue?","How do you manage risk?","How do you know a project was successful?","What is benefits realisation?"],
+ "Behavioural":["Tell me about a time you influenced a decision without authority.","Tell me about a time you got something wrong.","Tell me about a time you had to deliver bad news to a stakeholder.","Tell me about a time you had to work with incomplete information.","How do you handle a stakeholder who will not engage?","What would you do in your first two weeks on a new project?"]
+};
+
+const PORTFOLIO=[
+ ["M1","Problem statement + first Sponsor questions"],["M2","Measurable objectives, benefits table, options appraisal"],["M3","Scope definition + Business Analysis plan"],
+ ["M4","Stakeholder register, Power/Interest grid, RACI"],["M5","Elicitation plan, workshop agenda, root cause analysis, gap analysis"],
+ ["M6","Requirements catalogue, rules catalogue, user stories + AC, backlog, RTM"],["M7","AS-IS and TO-BE BPMN models + waste analysis"],
+ ["M8","Use case spec + diagram, persona, journey map, wireframes"],["M9","ERD, data dictionary, source-to-target mapping, integration spec"],
+ ["M10","Reasoned delivery approach recommendation"],["M11","UAT plan, scenarios, test cases, defect report"],
+ ["M12","Change request + impact assessment, readiness assessment"],["M13","Risk register, RAID log, decision log"],
+ ["M14","Benefit profiles, dependency chain, lessons learned"],["M15","A Jira project, a modelled process, five SQL queries"],
+ ["M17","Prepared answers to the 50 standard questions"]
+];
+
+/* ===================== STATE ===================== */
+const LS="analyst-ascent-v1";
+let S={done:{},quiz:{},port:{},recall:{},notes:{},iv:{},started:null,active:[]};
+try{const raw=localStorage.getItem(LS); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(!S.started){S.started=new Date().toISOString().slice(0,10)}
+let DB=null, UID=null, SAMPLE=null, TTS=null, saveT=null, saving=false, pending=false;
+const syncEl=document.getElementById("sync");
+function today(){return new Date().toISOString().slice(0,10)}
+function touch(){const t=today(); if(!S.active.includes(t)){S.active.push(t); if(S.active.length>120)S.active=S.active.slice(-120)}}
+function save(){touch(); try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} if(DB&&UID){clearTimeout(saveT); saveT=setTimeout(flush,700)}}
+async function flush(){ if(saving){pending=true;return} saving=true; syncEl.textContent="saving…";
+  try{await DB.collection("data/users/"+UID).doc("progress").set({state:JSON.stringify(S),at:Date.now()}); syncEl.textContent="saved to your account"}
+  catch(e){syncEl.textContent="saved on this device"}
+  saving=false; if(pending){pending=false;flush()} }
+function streak(){const set=new Set(S.active); let n=0; const d=new Date(); for(;;){const k=d.toISOString().slice(0,10); if(set.has(k)){n++; d.setDate(d.getDate()-1)} else break} return n}
+function doneCount(){return Object.keys(S.done).filter(k=>S.done[k]).length}
+function currentDay(){for(const x of DAYS){if(!S.done[x.d])return x.d} return 30}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+
+/* ===================== VIEWS ===================== */
+const app=document.getElementById("app");
+function ring(p){const r=40,c=2*Math.PI*r; return `<svg class="ring" viewBox="0 0 96 96" role="img" aria-label="${Math.round(p*100)}% complete"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" fill="var(--ink)">${Math.round(p*100)}%</text></svg>`}
+
+function vHome(){
+  const cd=currentDay(), dc=doneCount(), cur=DAYS[cd-1];
+  const quizTotals=Object.values(S.quiz); const qAvg=quizTotals.length?Math.round(100*quizTotals.reduce((a,b)=>a+b,0)/(quizTotals.length*3)):0;
+  let flows=PHASES.map((p,pi)=>{
+    const days=DAYS.filter(x=>x.d>=p.span[0]&&x.d<=p.span[1]);
+    const nodes=days.map(x=>{const st=(S.done[x.d]?" done":"")+(x.d===cd&&!S.done[x.d]?" now":"");
+      if(x.gate) return `<div class="node"><a class="gw${st}" href="#day-${x.d}" title="Day ${x.d} checkpoint: ${esc(x.t)}"><span>D${String(x.d).padStart(2,"0")}</span></a></div>`;
+      return `<div class="node"><a class="task${st}" href="#day-${x.d}" style="text-decoration:none"><span class="mono">D-${String(x.d).padStart(2,"0")} · ${x.m}</span><span class="t">${esc(x.t)}</span></a></div>`}).join("");
+    const start=pi===0?`<div class="node"><span class="ev" title="Start event">GO</span></div>`:"";
+    const end=pi===PHASES.length-1?`<div class="node"><span class="ev end" title="End event"></span></div>`:"";
+    const pd=days.filter(x=>S.done[x.d]).length;
+    return `<section class="lane" aria-label="${esc(p.name)}"><div class="lanelabel"><span class="eyebrow">${p.id} · ${esc(p.name)}</span><span class="mono muted">Days ${p.span[0]}–${p.span[1]} · ${pd}/${days.length} done</span></div><div class="flow">${start}${nodes}${end}</div></section>`}).join("");
+  return `
+  <section class="hero">
+    <div>
+      <div class="eyebrow">30-day roadmap · built on the BA Manual v9.0 · Northbridge case study</div>
+      <h1 style="margin-top:10px">From zero to interview-ready Business Analyst.</h1>
+      <p class="lead">One focused session a day. Each day opens with a narrated explainer, then key concepts, a drill, a practical deliverable for your portfolio, and one interview question you rehearse out loud.</p>
+      <div class="row" style="margin-top:18px">
+        <a class="btn pri" href="#day-${cd}">${dc===0?"Start Day 1":(dc>=30?"Review Day 30":"Continue Day "+cd)}: ${esc(cur.t)}</a>
+        <a class="btn" href="#drills">Recall drills</a>
+      </div>
+    </div>
+    <div class="stat">${ring(dc/30)}
+      <div class="statlist">
+        <div><b>${dc}</b>/30 days complete</div>
+        <div><b>${streak()}</b> day streak</div>
+        <div><b>${qAvg}%</b> average drill score</div>
+        <div><b>${Object.values(S.port).filter(Boolean).length}</b>/${PORTFOLIO.length} portfolio artefacts</div>
+      </div>
+    </div>
+  </section>
+  <section class="phase">
+    <div class="phasehead"><h2>The roadmap</h2><div class="legend"><span><i class="lg-task"></i>Study day (task)</span><span><i class="lg-gw"></i>Checkpoint (gateway)</span><span>Drawn in BPMN, which you learn on Day 21</span></div></div>
+    ${flows}
+  </section>
+  <div class="phasehead"><h2>The four core processes</h2><span class="note">The manual says: learn these by heart. Test yourself in Drills.</span></div>
+  <section class="grid2">
+    ${PROCESSES.slice(0,4).map(pr=>`<div class="panel proc"><div class="eyebrow">${pr.src} · learn by heart</div><h3>${pr.name}</h3><ol>${pr.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`).join("")}
+  </section>
+  <section class="panel"><h3>How to use this</h3>
+   <div class="grid3" style="gap:14px">
+    <p class="muted"><b style="color:var(--ink)">60–120 minutes a day.</b> Total course is about 4.5 hours reading and 22 hours of exercises. Thirty days spreads it so it sticks.</p>
+    <p class="muted"><b style="color:var(--ink)">Produce, don't just read.</b> Every day ends with a real artefact. Together they become the portfolio you take to interview.</p>
+    <p class="muted"><b style="color:var(--ink)">Short on time before an interview?</b> The manual's minimum set: the four core processes, then Days 8–10, 15–20 and 27, then the mock interview.</p>
+   </div></section>
+  <section class="panel"><div class="row" style="justify-content:space-between"><div><h3>Your progress lives in this browser</h3><p class="note">Clearing site data or switching devices loses it. Back it up now and then, and restore it on another device.</p></div>
+   <div class="row"><button class="btn sm" id="bkExport">Download backup</button><button class="btn sm" id="bkImport">Restore from backup</button><input type="file" id="bkFile" accept="application/json,.json" hidden></div></div></section>`;
+}
+
+function vDay(n){
+  const x=DAYS[n-1]; if(!x) return vHome();
+  const ph=PHASES.find(p=>n>=p.span[0]&&n<=p.span[1]);
+  const notes=S.notes[n]||"", iv=S.iv[n]||"";
+  const best=S.quiz[n];
+  return `
+  <section class="dayhead">
+    <div class="chips"><span class="chip acc">D-${String(n).padStart(2,"0")}</span><span class="chip">${ph.id} · ${esc(ph.name)}</span><span class="chip">${x.m}</span><span class="chip">~${x.min} min</span>${x.gate?`<span class="chip gate">Checkpoint</span>`:""}${S.done[n]?`<span class="chip acc">Completed ✓</span>`:""}</div>
+    <h1>${esc(x.t)}</h1>
+  </section>
+
+  <section class="player" id="player" aria-label="Explainer">
+    <div class="screen" id="screen"><div class="k" id="sk">Explain this · 1/${x.ex.length}</div><div class="line fade" id="sl">${esc(x.ex[0])}</div></div>
+    <div class="pbar" id="pbar">${x.ex.map((_,i)=>`<i class="${i===0?"":""}"><b></b></i>`).join("")}</div>
+    <div class="controls">
+      <button id="pPlay">▶ Play explainer</button>
+      <button id="pPrev" aria-label="Previous slide">‹</button>
+      <button id="pNext" aria-label="Next slide">›</button>
+      <button id="pVoice" class="on" hidden>Narration on</button>
+      <span class="mono" id="pInfo">${x.ex.length} slides · ~${x.ex.length*7}s</span>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel"><div class="eyebrow">Key concepts</div><ul class="points">${x.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="row"><a class="btn sm" href="${yt(x.vid)}" target="_blank" rel="noopener">▶ Watch short videos on this</a><span class="note">Opens a YouTube search in a new tab</span></div>
+    </section>
+    <section class="panel" id="quiz"><div class="row" style="justify-content:space-between"><div class="eyebrow">Drill · 3 questions</div><span class="mono muted">${best!=null?"Best "+best+"/3":"Not attempted"}</span></div>
+      ${x.quiz.map((q,qi)=>`<div class="q" data-qi="${qi}"><b>${qi+1}. ${esc(q.q)}</b><div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-oi="${oi}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`).join("")}
+      <div class="row"><span class="mono" id="qscore"></span><button class="btn sm" id="qreset">Retry</button></div>
+    </section>
+  </div>
+
+  <section class="panel"><div class="eyebrow">Practical exercise · goes in your portfolio</div>
+    <div class="task-brief">${esc(x.task)}</div>
+    <label class="note" for="ex-${n}">Your work (saved automatically)</label>
+    <textarea id="ex-${n}" placeholder="Draft your answer here. Use the Northbridge scenario.">${esc(notes)}</textarea>
+    <div class="row"><button class="btn pri sm ai-only" id="exAI" hidden>Get tutor feedback</button><span class="note" id="exHint">AI tutor feedback is available in the Claude-hosted version of this site. Here, compare your work with the key concepts and redo it until it covers every point.</span></div>
+    <div class="ai" id="exOut" hidden></div>
+  </section>
+
+  <section class="panel"><div class="eyebrow">Interview rep · say it out loud, then write it</div>
+    <h3>“${esc(x.iq)}”</h3>
+    <div class="row"><span class="timer" id="tmr">1:30</span><button class="btn sm" id="tmrGo">Start 90-second timer</button></div>
+    <label class="note" for="iv-${n}">Your answer</label>
+    <textarea id="iv-${n}" style="min-height:110px" placeholder="Answer in your own words. Use 'I', give an example, quantify.">${esc(iv)}</textarea>
+    <div class="row"><button class="btn sm" id="ivShow">Reveal model answer</button><button class="btn pri sm" id="ivAI" hidden>Score my answer</button></div>
+    <div class="model" id="ivModel" hidden>${esc(x.ia)}</div>
+    <div class="ai" id="ivOut" hidden></div>
+  </section>
+
+  <section class="completebar">
+    <div><b>${S.done[n]?"Day complete.":"Finished the explainer, drill, exercise and interview rep?"}</b><div class="note">Marking complete moves your roadmap forward.</div></div>
+    <button class="btn ${S.done[n]?"":"pri"}" id="markDone">${S.done[n]?"Mark as not done":"Mark Day "+n+" complete"}</button>
+  </section>
+  <nav class="pager">${n>1?`<a class="btn" href="#day-${n-1}">← Day ${n-1}</a>`:"<span></span>"}${n<30?`<a class="btn" href="#day-${n+1}">Day ${n+1} →</a>`:`<a class="btn" href="#advanced">Advanced track →</a>`}</nav>`;
+}
+
+function bindDay(n){
+  const x=DAYS[n-1]; if(!x)return;
+  /* explainer player */
+  let i=0, playing=false, timer=null, voice=true; const sl=document.getElementById("sl"), sk=document.getElementById("sk"), bars=[...document.querySelectorAll("#pbar i")], play=document.getElementById("pPlay"), vbtn=document.getElementById("pVoice");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(k){i=Math.max(0,Math.min(x.ex.length-1,k)); sl.textContent=x.ex[i]; sl.classList.remove("fade"); void sl.offsetWidth; sl.classList.add("fade"); sk.textContent="Explain this · "+(i+1)+"/"+x.ex.length;
+    bars.forEach((b,bi)=>{b.className=bi<i?"past":""; const f=b.firstChild; f.style.transition="none"; f.style.width=bi<i?"100%":"0"})}
+  function animBar(ms){const f=bars[i].firstChild; f.style.transition="none"; f.style.width="0"; void f.offsetWidth; if(!reduce){f.style.transition="width "+ms+"ms linear"} f.style.width="100%"}
+  function stop(){playing=false; clearTimeout(timer); play.textContent="▶ Play explainer"; try{TTS&&TTS.stop()}catch(e){} }
+  function step(){ if(!playing)return; animBar(7000); timer=setTimeout(()=>{ if(i<x.ex.length-1){show(i+1);step()} else {stop(); bars.forEach(b=>{b.className="past";b.firstChild.style.width="100%"})}},7000)}
+  async function startPlay(){playing=true; play.textContent="❚❚ Pause";
+    if(TTS&&voice){ try{ const off=TTS.onLine(({id})=>{ if(!playing)return; const k=Number(id); if(!isNaN(k)){show(k); animBar(6000)} });
+        await TTS.speak(x.ex.slice(i).map((t,k)=>({text:t,id:String(i+k)})));
+        if(typeof off==="function")off(); if(playing){stop(); bars.forEach(b=>{b.className="past";b.firstChild.style.width="100%"})} return }
+      catch(e){ if(!playing)return; } }
+    step()}
+  play.onclick=()=>{ if(playing){stop()} else { if(i>=x.ex.length-1&&bars[i].className==="past")show(0); startPlay() } };
+  document.getElementById("pPrev").onclick=()=>{stop();show(i-1)};
+  document.getElementById("pNext").onclick=()=>{stop();show(i+1)};
+  if(TTS){vbtn.hidden=false; vbtn.onclick=()=>{voice=!voice; vbtn.classList.toggle("on",voice); vbtn.textContent=voice?"Narration on":"Narration off"; if(playing){stop()}}}
+  window.__stopPlayer=stop;
+  /* quiz */
+  let score=0, answered=0; const qs=document.getElementById("qscore");
+  document.querySelectorAll("#quiz .q").forEach(qel=>{const q=x.quiz[+qel.dataset.qi]; qel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const oi=+b.dataset.oi; qel.querySelectorAll(".opt").forEach(o=>{o.disabled=true; if(+o.dataset.oi===q.a)o.classList.add("right")}); if(oi!==q.a)b.classList.add("wrong"); else score++;
+    const w=qel.querySelector(".why"); w.hidden=false; w.textContent=(oi===q.a?"Correct. ":"Not quite. ")+q.why; answered++;
+    if(answered===x.quiz.length){qs.textContent="Score "+score+"/"+x.quiz.length; S.quiz[n]=Math.max(S.quiz[n]||0,score); save()}})});
+  document.getElementById("qreset").onclick=()=>render();
+  /* notes */
+  const exT=document.getElementById("ex-"+n), ivT=document.getElementById("iv-"+n);
+  exT.oninput=()=>{S.notes[n]=exT.value; save()}; ivT.oninput=()=>{S.iv[n]=ivT.value; save()};
+  document.getElementById("ivShow").onclick=e=>{const m=document.getElementById("ivModel"); m.hidden=!m.hidden; e.target.textContent=m.hidden?"Reveal model answer":"Hide model answer"};
+  /* timer */
+  let tt=null; const tm=document.getElementById("tmr"), tg=document.getElementById("tmrGo");
+  tg.onclick=()=>{ if(tt){clearInterval(tt);tt=null;tg.textContent="Start 90-second timer";return} let s=90; tg.textContent="Stop"; tt=setInterval(()=>{s--; tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); if(s<=0){clearInterval(tt);tt=null;tm.textContent="Time";tg.textContent="Start 90-second timer"}},1000)};
+  /* AI */
+  if(SAMPLE){ document.getElementById("exHint").hidden=true;
+    const exB=document.getElementById("exAI"), ivB=document.getElementById("ivAI"); exB.hidden=false; ivB.hidden=false;
+    exB.onclick=()=>ask(exB,document.getElementById("exOut"),
+      "You are a senior Business Analyst tutor training a beginner using a BA course manual and its fictional Northbridge NHS Trust outpatient booking case study (phone booking 08:00-17:00 weekdays, ageing PAS, 12% DNA rate, goal: online self-service booking with SMS reminders integrated with PAS).\n\nToday's topic: "+x.t+" ("+x.m+").\nKey concepts from the manual:\n- "+x.pts.join("\n- ")+"\n\nExercise set: "+x.task+"\n\nLearner's work:\n\"\"\"\n"+(exT.value||"(empty)")+"\n\"\"\"\n\nGive feedback in plain text, no markdown headings, under 230 words:\nScore: X/10\nWhat's strong (2 bullets)\nWhat's missing or wrong against the manual's concepts (up to 4 bullets, specific)\nOne improved example line they could copy the pattern of.\nIf the work is empty or very short, coach them on how to start instead.");
+    ivB.onclick=()=>ask(ivB,document.getElementById("ivOut"),
+      "You are a tough but encouraging BA hiring manager. Question: \""+x.iq+"\"\nReference model answer: "+x.ia+"\nCandidate's answer:\n\"\"\"\n"+(ivT.value||"(empty)")+"\n\"\"\"\nScore it out of 10 in plain text under 180 words: Score; what landed; what was missing vs the model answer; one sharper sentence they could say. Penalise 'we' instead of 'I', no example, no numbers, and claiming the BA owns overall project success.");
+  }
+  document.getElementById("markDone").onclick=()=>{S.done[n]=!S.done[n]; save(); if(S.done[n]&&n<30){location.hash="#day-"+(n+1)} else render()};
+}
+
+async function ask(btn,out,prompt){
+  btn.disabled=true; const label=btn.textContent; btn.textContent="Thinking…"; out.hidden=false; out.textContent="Reading your answer…";
+  try{ const r=await SAMPLE(prompt,{onText:({text})=>{out.textContent=text}}); out.textContent=r.text }
+  catch(e){ out.textContent=e&&e.code==="rate_limited"?"The tutor is busy. Try again in a minute.":(e&&e.code==="not_granted"?"Tutor feedback is turned off for this page.":"Couldn't get feedback this time. Your work is saved; try again shortly."); }
+  btn.disabled=false; btn.textContent=label;
+}
+
+function vDrills(){
+  const allQ=[]; DAYS.forEach(x=>x.quiz.forEach(q=>allQ.push({...q,d:x.d})));
+  return `<section class="dayhead"><div class="eyebrow">Recall beats re-reading</div><h1>Drills</h1><p class="muted" style="max-width:62ch">The manual says to learn the core processes by heart, because a numbered process gives you something to hang an answer on under pressure. Tap the steps in the right order.</p></section>
+  <section class="grid2">${PROCESSES.map(p=>`<div class="panel" data-proc="${p.id}"><div class="row" style="justify-content:space-between"><div><div class="eyebrow">${p.src}</div><h3>${p.name}</h3></div><span class="mono muted">${S.recall[p.id]?"Nailed it ✓":p.steps.length+" steps"}</span></div><div class="picked"></div><div class="seq"></div><div class="row"><span class="mono res"></span><button class="btn sm again">Shuffle again</button></div></div>`).join("")}</section>
+  <section class="panel" id="rapid"><div class="row" style="justify-content:space-between"><div><div class="eyebrow">Rapid fire</div><h3>10 random questions from all 30 days</h3></div><button class="btn sm" id="rfNew">New set</button></div><div id="rfBody"></div></section>`;
+}
+function shuffle(a){a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a}
+function bindDrills(){
+  document.querySelectorAll("[data-proc]").forEach(el=>{const p=PROCESSES.find(z=>z.id===el.dataset.proc);
+    const reset=()=>{let pos=0, errs=0; const picked=el.querySelector(".picked"), seq=el.querySelector(".seq"), res=el.querySelector(".res"); picked.innerHTML=""; res.textContent=""; seq.innerHTML="";
+      shuffle(p.steps).forEach(s=>{const b=document.createElement("button"); b.textContent=s; b.onclick=()=>{const d=document.createElement("div"); d.textContent=s;
+        if(s===p.steps[pos]){d.className="ok"; picked.appendChild(d); b.remove(); pos++; if(pos===p.steps.length){res.textContent=errs?("Done with "+errs+" slip"+(errs>1?"s":"")+". Go again."):"Perfect recall."; if(!errs){S.recall[p.id]=true; save()}}}
+        else{errs++; b.animate&&b.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"none"}],{duration:200}); res.textContent="Not step "+(pos+1)+". Try again."}}; seq.appendChild(b)})};
+    el.querySelector(".again").onclick=reset; reset()});
+  const allQ=[]; DAYS.forEach(x=>x.quiz.forEach(q=>allQ.push({...q,d:x.d})));
+  const body=document.getElementById("rfBody");
+  const newSet=()=>{const set=shuffle(allQ).slice(0,10); let sc=0,ans=0; body.innerHTML=set.map((q,qi)=>`<div class="q"><b>${qi+1}. ${esc(q.q)} <span class="mono muted">D-${String(q.d).padStart(2,"0")}</span></b><div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-oi="${oi}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`).join("")+`<div class="mono" id="rfScore"></div>`;
+    body.querySelectorAll(".q").forEach((qel,qi)=>{const q=set[qi]; qel.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const oi=+b.dataset.oi; qel.querySelectorAll(".opt").forEach(o=>{o.disabled=true; if(+o.dataset.oi===q.a)o.classList.add("right")}); if(oi!==q.a)b.classList.add("wrong"); else sc++; const w=qel.querySelector(".why"); w.hidden=false; w.textContent=q.why; ans++; if(ans===set.length)document.getElementById("rfScore").textContent="Score "+sc+"/10"+(sc>=8?". Interview-ready on these.":". Revisit the days marked against the ones you missed.")})})};
+  document.getElementById("rfNew").onclick=newSet; newSet();
+}
+
+function vInterview(){
+  const cats=Object.keys(BANK);
+  return `<section class="dayhead"><div class="eyebrow">Module 17 · the 50 standard questions</div><h1>Mock interview</h1><p class="muted" style="max-width:62ch">Draw a question, answer out loud against the clock, write it down, then get scored. Behavioural questions use STAR: keep Situation to two sentences and spend most of your time on Action.</p></section>
+  <section class="panel">
+    <div class="row"><label class="note" for="cat">Topic</label><select id="cat" class="btn sm"><option value="">Any topic</option>${cats.map(c=>`<option>${esc(c)}</option>`).join("")}</select><button class="btn pri sm" id="draw">Draw a question</button><span class="timer" id="mtmr">2:00</span></div>
+    <h2 id="mq" style="font-size:22px">${esc(BANK.Role[0])}</h2>
+    <div class="mono muted" id="mcat">Role</div>
+    <label class="note" for="mans">Your answer</label>
+    <textarea id="mans" placeholder="Definition in one sentence, then an example. Say 'I'. Use numbers."></textarea>
+    <div class="row"><button class="btn pri sm" id="mScore" hidden>Score my answer</button><span class="note" id="mHint">AI scoring is available in the Claude-hosted version. Here, compare with the model answer on the matching day page.</span></div>
+    <div class="ai" id="mOut" hidden></div>
+  </section>
+  <section class="panel"><div class="eyebrow">Questions to ask them (pick three)</div><ul class="points">
+    <li>What delivery approach does the team actually use, as opposed to what it is called?</li><li>Who is the Product Owner or business decision-maker, and how available are they?</li><li>What does the BA community look like here, and who would I learn from?</li><li>What is the biggest constraint on this project at the moment?</li><li>What would success look like for this role in six months?</li></ul></section>
+  <section class="panel"><div class="eyebrow">Common mistakes and fixes</div><div class="tscroll"><table><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
+    <tr><td>Saying “we” throughout</td><td>Say “I”. They are hiring you.</td></tr><tr><td>Reciting definitions</td><td>One-sentence definition, then an example.</td></tr><tr><td>Textbook Agile purity</td><td>Describe what actually happened, compromises included.</td></tr><tr><td>No numbers</td><td>How many stakeholders, requirements; what moved from and to.</td></tr><tr><td>Blaming stakeholders</td><td>Describe their legitimate interest and what you did.</td></tr></tbody></table></div></section>`;
+}
+function bindInterview(){
+  let cur={q:BANK.Role[0],c:"Role"}, tt=null;
+  const mq=document.getElementById("mq"), mc=document.getElementById("mcat"), ta=document.getElementById("mans"), tm=document.getElementById("mtmr");
+  document.getElementById("draw").onclick=()=>{const c=document.getElementById("cat").value; const pool=[]; Object.entries(BANK).forEach(([k,v])=>{if(!c||c===k)v.forEach(q=>pool.push({q,c:k}))});
+    cur=pool[Math.floor(Math.random()*pool.length)]; mq.textContent=cur.q; mc.textContent=cur.c; ta.value=""; document.getElementById("mOut").hidden=true;
+    clearInterval(tt); let s=120; tm.textContent="2:00"; tt=setInterval(()=>{s--; tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); if(s<=0){clearInterval(tt); tm.textContent="Time"}},1000)};
+  if(SAMPLE){const b=document.getElementById("mScore"); b.hidden=false; document.getElementById("mHint").hidden=true;
+    b.onclick=()=>{const model=DAYS.find(d=>d.iq===cur.q); ask(b,document.getElementById("mOut"),
+      "You are an experienced BA hiring manager in a technical BA interview. Question: \""+cur.q+"\" (topic: "+cur.c+").\n"+(model?"Reference model answer: "+model.ia+"\n":"")+"Use standard BA practice (BABOK, BCS, Scrum Guide). Key course positions: BA does not own overall project success; RACI has exactly one Accountable; MoSCoW Won't = won't have this time; requirements management runs underneath the 5-stage cycle; Scrum has five events and refinement is not one; severity = impact, priority = urgency.\nCandidate answer:\n\"\"\"\n"+(ta.value||"(empty)")+"\n\"\"\"\nRespond in plain text under 220 words: Score X/10; what landed; what was missing; a model answer of 4-6 sentences in first person. For behavioural questions judge STAR structure and use of 'I'.")}}
+}
+
+function vPortfolio(){
+  const n=Object.values(S.port).filter(Boolean).length;
+  return `<section class="dayhead"><div class="eyebrow">Module 16 · the practical project</div><h1>Portfolio</h1><p class="muted" style="max-width:62ch">The portfolio is what you put on the table at interview. Tick each artefact once you have produced it properly. Present it honestly as project-based training: Northbridge is fictional, and claiming you worked there is a fabrication.</p></section>
+  <section class="panel"><div class="row" style="justify-content:space-between"><h3>Artefact checklist</h3><span class="mono">${n}/${PORTFOLIO.length}</span></div>
+   <div>${PORTFOLIO.map(([m,t],i)=>`<label class="check" for="pf${i}"><input type="checkbox" id="pf${i}" data-i="${i}" ${S.port[i]?"checked":""}><span><span class="mono muted">${m}</span> · ${esc(t)}</span></label>`).join("")}</div></section>
+  <section class="panel"><div class="eyebrow">CV lines that work</div>
+   <p><span class="chip">Weak</span> Gathered requirements from stakeholders.</p>
+   <p><span class="chip acc">Stronger</span> Elicited and documented 140 requirements from 22 stakeholders across four directorates; prioritised with MoSCoW and maintained traceability from objective to UAT test case.</p>
+   <p class="note">The manual's pattern is numbers, artefacts, outcomes. The figures above are illustrations of phrasing. Use only figures that describe work you personally did.</p></section>`;
+}
+function bindPortfolio(){document.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{S.port[c.dataset.i]=c.checked; save(); render()})}
+
+function vAdvanced(){
+  const certs=[
+   ["Entry","IIBA ECBA","Entry Certificate in Business Analysis. Exam on BABOK v3 fundamentals; no BA experience needed. The natural next step after this roadmap.","https://www.iiba.org/business-analysis-certifications/ecba/"],
+   ["Entry","BCS Foundation Certificate in Business Analysis","UK-recognised foundation. Pairs with BCS Requirements Engineering and Modelling Business Processes practitioner certificates toward the BCS International Diploma.","https://www.bcs.org/qualifications-and-certifications/certifications-for-professionals/business-analysis-certifications/"],
+   ["Entry","IREB CPRE Foundation Level","Certified Professional for Requirements Engineering. Deepens Module 6 in a vendor-neutral way.","https://www.ireb.org/en/cpre/foundation/"],
+   ["Specialist","IIBA AAC","Agile Analysis Certification. For BAs on Scrum and Kanban teams (Module 10).","https://www.iiba.org/business-analysis-certifications/agile-analysis/"],
+   ["Specialist","Scrum.org PSPO I","Professional Scrum Product Owner. Proves you understand the role you'll work beside every day.","https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification"],
+   ["Specialist","IIBA CBDA","Certification in Business Data Analytics. Builds on Module 9 and SQL.","https://www.iiba.org/business-analysis-certifications/cbda/"],
+   ["Experienced","IIBA CCBA","Certification of Capability in Business Analysis. Requires documented BA work experience.","https://www.iiba.org/business-analysis-certifications/ccba/"],
+   ["Senior","IIBA CBAP","Certified Business Analysis Professional. The senior benchmark; requires substantial experience.","https://www.iiba.org/business-analysis-certifications/cbap/"],
+   ["Senior","BCS International Diploma in Business Analysis","Four modules plus an oral examination. Highly regarded in the UK and public sector.","https://www.bcs.org/qualifications-and-certifications/certifications-for-professionals/business-analysis-certifications/"]];
+  const practice=[
+   ["SQL","SQLBolt: free interactive lessons covering SELECT through GROUP BY and JOIN","https://sqlbolt.com/"],
+   ["BPMN","Bizagi Modeler or Camunda Modeler: free, produce valid BPMN 2.0","https://camunda.com/download/modeler/"],
+   ["Diagrams","draw.io / diagrams.net: free; use for context diagrams, ERDs, use cases","https://www.drawio.com/"],
+   ["Agile","The Scrum Guide: short, free, and the source of truth on events","https://scrumguides.org/"],
+   ["Jira","Atlassian Jira free plan: build the Northbridge backlog with epics, stories and JQL filters","https://www.atlassian.com/software/jira/free"],
+   ["Wireframes","Figma free plan: wireframe the booking and cancellation screens","https://www.figma.com/"]];
+  const books=["IIBA, A Guide to the Business Analysis Body of Knowledge (BABOK Guide) v3","Debra Paul and James Cadle (eds.), Business Analysis (BCS)","Mike Cohn, User Stories Applied","Jeff Patton, User Story Mapping","Suzanne and James Robertson, Mastering the Requirements Process","Bruce Silver, BPMN Quick and Easy"];
+  return `<section class="dayhead"><div class="eyebrow">After Day 30</div><h1>Advanced track</h1><p class="muted" style="max-width:62ch">Days 1–30 make you interview-ready. Days 31–90 make you hard to turn down: one certification, one tool learned deeply, and the portfolio polished until every artefact can survive questioning.</p></section>
+  <section class="panel"><h3>Days 31–90 plan</h3><div class="tscroll"><table><thead><tr><th>Days</th><th>Focus</th><th>Outcome</th></tr></thead><tbody>
+   <tr><td class="mono">31–45</td><td>Tools sprint: SQL every day (20 min), build the Northbridge backlog in Jira with epics, stories, AC and 3 JQL filters; redo your BPMN models in Bizagi or Camunda.</td><td>Five SQL queries, a Jira project, clean BPMN files.</td></tr>
+   <tr><td class="mono">46–70</td><td>Certification: study for ECBA or BCS Foundation. Re-read the BABOK knowledge areas against the manual's modules. Rapid-fire drills daily.</td><td>Exam booked and passed.</td></tr>
+   <tr><td class="mono">71–80</td><td>Second case study: repeat the whole 8-step process on a sector you want to work in (banking, insurance, retail). Domain knowledge is what moves you from junior to senior.</td><td>A second, smaller portfolio in your chosen domain.</td></tr>
+   <tr><td class="mono">81–90</td><td>Interview season: one mock interview a day across all nine topics, CV rewritten with numbers, artefacts and outcomes, five questions prepared to ask them.</td><td>Applications out, interviews booked.</td></tr></tbody></table></div></section>
+  <section><div class="phasehead" style="margin-bottom:12px"><h2>Certifications</h2><span class="note">Check each body's site for current eligibility, fees and exam format.</span></div>
+   <div class="grid3">${certs.map(c=>`<div class="panel cert"><span class="lvl">${c[0]}</span><h3>${esc(c[1])}</h3><p class="muted" style="font-size:14.5px">${esc(c[2])}</p><a href="${c[3]}" target="_blank" rel="noopener">Official page ↗</a></div>`).join("")}</div></section>
+  <section class="grid2">
+   <div class="panel"><h3>Practise the tools</h3>${practice.map(p=>`<div class="check" style="display:block"><span class="mono muted">${p[0]}</span><div><a href="${p[2]}" target="_blank" rel="noopener">${esc(p[1])}</a></div></div>`).join("")}</div>
+   <div class="panel"><h3>Read next</h3><ul class="points">${books.map(b=>`<li>${esc(b)}</li>`).join("")}</ul><p class="note">The manual's own Appendix C lists the standards it draws on: IIBA BABOK, BCS, the Scrum Guide, BPMN 2.0 (ISO/IEC 19510), WCAG and UK GDPR.</p></div>
+  </section>`;
+}
+
+/* ===================== ROUTER ===================== */
+function route(){const h=(location.hash||"#home").slice(1); if(h==="today")return{v:"day",n:currentDay()}; const m=h.match(/^day-(\d+)$/); if(m)return{v:"day",n:Math.min(30,Math.max(1,+m[1]))}; if(["drills","interview","portfolio","advanced"].includes(h))return{v:h}; return{v:"home"}}
+function render(){
+  if(window.__stopPlayer){try{window.__stopPlayer()}catch(e){} window.__stopPlayer=null}
+  const r=route();
+  if(r.v==="day"){app.innerHTML=vDay(r.n); bindDay(r.n)}
+  else if(r.v==="drills"){app.innerHTML=vDrills(); bindDrills()}
+  else if(r.v==="interview"){app.innerHTML=vInterview(); bindInterview()}
+  else if(r.v==="portfolio"){app.innerHTML=vPortfolio(); bindPortfolio()}
+  else if(r.v==="advanced"){app.innerHTML=vAdvanced()}
+  else app.innerHTML=vHome();
+  document.querySelectorAll("#tabs a").forEach(a=>{const t=a.getAttribute("href").slice(1); if((r.v==="day"&&t==="today")||t===r.v)a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current")});
+}
+let lastHash=location.hash;
+window.addEventListener("hashchange",()=>{render(); window.scrollTo(0,0)});
+render();
+
+/* ===================== CAPABILITIES ===================== */
+(async()=>{
+  const C=window.claude; if(!C||!C.use)return;
+  const [db,user,sample,tts]=await Promise.all(["db","user","sample","tts"].map(n=>C.use(n).catch(()=>null)));
+  if(sample){SAMPLE=sample} if(tts){TTS=tts}
+  if(db&&user){ try{ UID=await user.id(); DB=db;
+      const to=setTimeout(()=>{syncEl.textContent="saved on this device"},10000);
+      const snap=await db.collection("data/users/"+UID).doc("progress").get(); clearTimeout(to);
+      if(snap.exists){const d=snap.data(); try{const remote=JSON.parse(d.state); S=Object.assign(S,remote)}catch(e){}}
+      syncEl.textContent="saved to your account";
+    }catch(e){DB=null; syncEl.textContent="saved on this device"} }
+  const ae=document.activeElement; if(!(ae&&ae.tagName==="TEXTAREA"))render();
+})();
+
+/* ===================== BROWSER NARRATION (Web Speech) ===================== */
+(function(){
+  if(TTS||!("speechSynthesis" in window))return;
+  const synth=window.speechSynthesis; let handlers=[], cancelled=false;
+  function pickVoice(){const v=synth.getVoices(); return v.find(x=>/en-GB/i.test(x.lang)&&/natural|google|daniel|serena|kate/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}
+  TTS={
+    onLine(fn){handlers.push(fn); return ()=>{handlers=handlers.filter(h=>h!==fn)}},
+    stop(){cancelled=true; synth.cancel()},
+    speak(lines){cancelled=false; synth.cancel(); const list=Array.isArray(lines)?lines:[{text:String(lines)}];
+      return new Promise((resolve,reject)=>{let k=0;
+        const next=()=>{ if(cancelled){reject({code:"stopped"});return} if(k>=list.length){resolve();return}
+          const ln=list[k], u=new SpeechSynthesisUtterance(ln.text); const v=pickVoice(); if(v)u.voice=v; u.rate=1;
+          u.onstart=()=>handlers.forEach(h=>{try{h({line:k,id:ln.id})}catch(e){}});
+          u.onend=()=>{k++; next()}; u.onerror=()=>{ if(cancelled)reject({code:"stopped"}); else {k++; next()} };
+          synth.speak(u)};
+        next()})}
+  };
+})();
+
+/* ===================== PROGRESS BACKUP ===================== */
+function exportProgress(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="analyst-ascent-progress-"+today()+".json"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove()},500);
+}
+function importProgress(file){
+  const r=new FileReader(); r.onload=()=>{ try{const data=JSON.parse(r.result); if(typeof data!=="object"||!data.done)throw 0; S=Object.assign(S,data); save(); render(); syncEl.textContent="progress restored"}catch(e){syncEl.textContent="that file isn't a progress backup"} }; r.readAsText(file);
+}
+document.addEventListener("click",e=>{ if(e.target.id==="bkExport")exportProgress(); if(e.target.id==="bkImport")document.getElementById("bkFile").click() });
+document.addEventListener("change",e=>{ if(e.target.id==="bkFile"&&e.target.files[0])importProgress(e.target.files[0]) });
+render();
+</script>
+</body>
+</html>
